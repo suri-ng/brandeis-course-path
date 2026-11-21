@@ -1,0 +1,174 @@
+from app.models import Course, Edge, PrereqGroup
+from app.services.graph_builder import build_course_graph
+
+
+def group(operator: str, *items: str | PrereqGroup) -> PrereqGroup:
+    return PrereqGroup(operator=operator, items=list(items))
+
+
+def course(
+    code: str,
+    *,
+    title: str | None = None,
+    pre_req: PrereqGroup | None = None,
+) -> Course:
+    return Course(
+        code=code,
+        title=title or f"Title for {code}",
+        pre_req=pre_req,
+    )
+
+
+def test_empty_course_list_creates_empty_graph() -> None:
+    graph = build_course_graph([])
+
+    assert graph.nodes == []
+    assert graph.edges == []
+
+
+def test_creates_regular_node_for_every_listed_course() -> None:
+    courses = [course("COSI 10a"), course("COSI 12b"), course("COSI 98a")]
+
+    graph = build_course_graph(courses)
+    nodes_by_code = {node.code: node for node in graph.nodes}
+
+    assert set(nodes_by_code) == {"COSI 10a", "COSI 12b", "COSI 98a"}
+    for listed_course in courses:
+        node = nodes_by_code[listed_course.code]
+        assert node.is_external is False
+        assert node.data == listed_course
+
+
+def test_course_without_prerequisites_still_has_node_but_no_edges() -> None:
+    listed_course = course("COSI 10a")
+
+    graph = build_course_graph([listed_course])
+
+    assert len(graph.nodes) == 1
+    assert graph.nodes[0].data == listed_course
+    assert graph.edges == []
+
+
+def test_missing_prerequisite_course_becomes_code_only_external_node() -> None:
+    dependent = course("COSI 123a", pre_req=group("AND", "MATH 15a"))
+
+    graph = build_course_graph([dependent])
+    nodes_by_code = {node.code: node for node in graph.nodes}
+
+    external = nodes_by_code["MATH 15a"]
+    assert external.is_external is True
+    assert external.data is None
+    assert nodes_by_code["COSI 123a"].is_external is False
+
+
+def test_listed_prerequisite_remains_regular_instead_of_external() -> None:
+    prerequisite = course("COSI 21a")
+    dependent = course("COSI 123a", pre_req=group("AND", "COSI 21a"))
+
+    graph = build_course_graph([prerequisite, dependent])
+    node = next(node for node in graph.nodes if node.code == "COSI 21a")
+
+    assert node.is_external is False
+    assert node.data == prerequisite
+
+
+def test_edges_point_from_prerequisite_to_dependent_course() -> None:
+    graph = build_course_graph(
+        [
+            course("COSI 21a"),
+            course("COSI 123a", pre_req=group("AND", "COSI 21a")),
+        ]
+    )
+
+    assert graph.edges == [
+        Edge(source="COSI 21a", target="COSI 123a", line_style="solid")
+    ]
+
+
+def test_nested_groups_create_edges_and_preserve_original_tree() -> None:
+    prerequisite_tree = group(
+        "AND",
+        "COSI 21a",
+        group("OR", "MATH 15a", group("AND", "MATH 20a", "MATH 22a")),
+    )
+
+    graph = build_course_graph(
+        [course("COSI 123a", pre_req=prerequisite_tree)]
+    )
+
+    assert {(edge.source, edge.target) for edge in graph.edges} == {
+        ("COSI 21a", "COSI 123a"),
+        ("MATH 15a", "COSI 123a"),
+        ("MATH 20a", "COSI 123a"),
+        ("MATH 22a", "COSI 123a"),
+    }
+    dependent = next(node for node in graph.nodes if node.code == "COSI 123a")
+    assert dependent.data is not None
+    assert dependent.data.pre_req == prerequisite_tree
+
+
+def test_repeated_prerequisite_reference_creates_one_node_and_one_edge() -> None:
+    dependent = course(
+        "COSI 123a",
+        pre_req=group(
+            "AND",
+            "MATH 15a",
+            group("OR", "MATH 15a", "MATH 15a"),
+        ),
+    )
+
+    graph = build_course_graph([dependent])
+
+    assert [node.code for node in graph.nodes].count("MATH 15a") == 1
+    assert graph.edges == [
+        Edge(source="MATH 15a", target="COSI 123a", line_style="solid")
+    ]
+
+
+def test_duplicate_course_listing_keeps_first_course_data() -> None:
+    first = course("COSI 21a", title="First listing")
+    duplicate = course("COSI 21a", title="Repeated category listing")
+
+    graph = build_course_graph([first, duplicate])
+
+    assert len(graph.nodes) == 1
+    assert graph.nodes[0].data == first
+
+
+def test_nodes_and_edges_have_deterministic_code_order() -> None:
+    graph = build_course_graph(
+        [
+            course(
+                "COSI 123a",
+                pre_req=group("AND", "MATH 22a", "COSI 21a"),
+            ),
+            course("COSI 21a"),
+        ]
+    )
+
+    assert [node.code for node in graph.nodes] == [
+        "COSI 123a",
+        "COSI 21a",
+        "MATH 22a",
+    ]
+    assert [(edge.source, edge.target) for edge in graph.edges] == [
+        ("COSI 21a", "COSI 123a"),
+        ("MATH 22a", "COSI 123a"),
+    ]
+
+
+def test_every_edge_endpoint_refers_to_an_existing_node() -> None:
+    graph = build_course_graph(
+        [
+            course("COSI 21a"),
+            course(
+                "COSI 123a",
+                pre_req=group("AND", "COSI 21a", "MATH 15a"),
+            ),
+        ]
+    )
+    node_codes = {node.code for node in graph.nodes}
+
+    for edge in graph.edges:
+        assert edge.source in node_codes
+        assert edge.target in node_codes

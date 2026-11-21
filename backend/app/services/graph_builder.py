@@ -16,8 +16,8 @@ def _prerequisite_codes(group: PrereqGroup) -> Iterator[str]:
 def build_course_graph(courses: list[Course]) -> CourseGraph:
     nodes: dict[str, Node] = {}
     for course in courses:
-        # A bulletin can repeat a course under several headings. Keep its
-        # first listing in source order.
+        # dict nodes contain internal courses, key string course code, 
+        # value type Node
         if course.code not in nodes:
             nodes[course.code] = Node(code=course.code, data=course)
 
@@ -25,7 +25,9 @@ def build_course_graph(courses: list[Course]) -> CourseGraph:
     for node in list(nodes.values()):
         if node.data is None or node.data.pre_req is None:
             continue
-
+        # go through all prereq codes of a course, if not in internal node list,
+        # add to node list as external nodes
+        # afterwards add to links list the direction from prereq to course
         for code in _prerequisite_codes(node.data.pre_req):
             if code not in nodes:
                 nodes[code] = Node(code=code, is_external=True)
