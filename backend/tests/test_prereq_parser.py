@@ -243,3 +243,35 @@ def test_credit_restriction_tail_does_not_create_prerequisites() -> None:
     )
 
     assert parse_prerequisites(text) == group("AND", "MATH 5a")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (
+            "Successful completion of COSI 12b is required.",
+            group("AND", "COSI 12b"),
+        ),
+        (
+            "A grade of C- or better in COSI 12b.",
+            group("AND", "COSI 12b"),
+        ),
+        (
+            "COSI 21a, which may be taken concurrently.",
+            group("AND", "COSI 21a"),
+        ),
+        (
+            "Prior coursework in COSI 21a or COSI 29a.",
+            group("OR", "COSI 21a", "COSI 29a"),
+        ),
+        (
+            "Completion of both PSYC 10a and PSYC 51a.",
+            group("AND", "PSYC 10a", "PSYC 51a"),
+        ),
+    ],
+)
+def test_course_codes_inside_common_prerequisite_wording(
+    text: str,
+    expected: PrereqGroup,
+) -> None:
+    assert parse_prerequisites(text) == expected

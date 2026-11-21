@@ -48,7 +48,7 @@ def course_entry(
 
 def catalog_page(*entries: str) -> BeautifulSoup:
     return soup(
-        '<div class="accordion">'
+        '<div class="accordion" id="(1-99) Primarily for Undergraduate Students">'
         '<div class="accordion__content">'
         + "".join(entries)
         + "</div></div>"
@@ -117,6 +117,44 @@ def test_entry_text_parts_uses_html_breaks_and_normalizes_each_part() -> None:
     ]
 
 
+def test_entry_text_parts_joins_text_split_by_inline_markup() -> None:
+    entry = soup(
+        "<p><strong>Prerequisite: COSI</strong> <span>114a</span> "
+        "or permission of the instructor.<br><br>Course description.</p>"
+    ).p
+
+    assert entry is not None
+    assert _entry_text_parts(entry) == [
+        "Prerequisite: COSI 114a or permission of the instructor.",
+        "Course description.",
+    ]
+
+
+def test_extracts_prerequisite_code_split_across_inline_markup() -> None:
+    document = catalog_page(
+        course_entry(
+            "COSI 136a Automatic Speech Recognition",
+            details=(
+                "<strong>Prerequisite: COSI</strong> <span>114a</span> "
+                "or permission of the instructor.<br><br>"
+                "Charts the evolution of automatic speech recognition."
+            ),
+        )
+    )
+    issues: list[str] = []
+
+    courses = parse_courses(document, report_issue=issues.append)
+
+    assert courses[0].pre_req == PrereqGroup(
+        operator="AND",
+        items=["COSI 114a"],
+    )
+    assert courses[0].description == (
+        "Charts the evolution of automatic speech recognition."
+    )
+    assert issues == []
+
+
 def test_extract_complete_brandeis_course_entry() -> None:
     document = catalog_page(
         course_entry(
@@ -175,7 +213,12 @@ def test_course_without_requirement_codes_has_empty_requirement_text() -> None:
 
 @pytest.mark.parametrize(
     "prefix",
-    ["Prerequisite:", "Prerequisites:", "PREREQUISITE:"],
+    [
+        "Prerequisite:",
+        "Prerequisites:",
+        "Prerequisite(s):",
+        "PREREQUISITE:",
+    ],
 )
 def test_recognizes_prerequisite_prefix_variants(prefix: str) -> None:
     document = catalog_page(
@@ -256,12 +299,12 @@ def test_skips_malformed_heading_but_continues_with_later_course() -> None:
 
 def test_extracts_courses_from_multiple_accordion_sections() -> None:
     document = soup(
-        '<div class="accordion__content">'
+        '<div class="accordion" id="(1-99) Undergraduate"><div class="accordion__content">'
         + course_entry("PSYC 10a Introduction to Psychology", details="A survey.")
-        + "</div>"
-        '<div class="accordion__content">'
+        + "</div></div>"
+        '<div class="accordion" id="(100-199) Undergraduate and Graduate"><div class="accordion__content">'
         + course_entry("PSYC 101a Seminar in Psychology", details="A seminar.")
-        + "</div>"
+        + "</div></div>"
     )
 
     assert [course.code for course in parse_raw_courses(document)] == [
@@ -273,12 +316,29 @@ def test_extracts_courses_from_multiple_accordion_sections() -> None:
 def test_ignores_course_like_paragraph_outside_accordion_content() -> None:
     document = soup(
         course_entry("FAKE 10a Outside Course Section", details="Ignore me.")
-        + '<div class="accordion__content">'
+        + '<div class="accordion" id="(1-99) Undergraduate"><div class="accordion__content">'
         + course_entry("PSYC 10a Introduction to Psychology", details="A survey.")
-        + "</div>"
+        + "</div></div>"
     )
 
     assert [course.code for course in parse_raw_courses(document)] == ["PSYC 10a"]
+
+
+def test_ignores_duplicate_course_in_requirement_category_accordion() -> None:
+    entry = course_entry(
+        "NPSY 121b Alzheimer's Disease Resilience and Risk Factors",
+        details="Prerequisite: Junior or Senior standing.",
+    )
+    document = soup(
+        '<div class="accordion" id="(100-199) Undergraduate and Graduate">'
+        f'<div class="accordion__content">{entry}</div></div>'
+        '<div class="accordion" id="PSYC Writing Intensive">'
+        f'<div class="accordion__content">{entry}</div></div>'
+    )
+
+    courses = parse_raw_courses(document)
+
+    assert [course.code for course in courses] == ["NPSY 121b"]
 
 
 def test_empty_document_returns_no_courses() -> None:
@@ -358,7 +418,7 @@ def test_cosi_fixture_extracts_expected_courses_and_fields() -> None:
     assert by_code["COSI 10a"].pre_req is None
     assert by_code["COSI 12b"].core_req == ["dl", "sn", "wi"]
     assert by_code["COSI 12b"].pre_req == PrereqGroup(
-        operator="OR",
+        operator="AND",
         items=["COSI 10a"],
     )
     assert by_code["COSI 98a"].core_req == []
