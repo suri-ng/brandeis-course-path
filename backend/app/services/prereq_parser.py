@@ -161,7 +161,12 @@ def _make_group(
     if not flattened:
         return None
 
-    return PrereqGroup(operator=operator, items=flattened)
+    # An operator has no meaning with only one course. Prose such as
+    # "a grade of C- or better in COSI 12b" can contain an ordinary "or"
+    # whose other side has no course reference; keep the canonical singleton
+    # representation instead of emitting a misleading one-item OR group.
+    canonical_operator = "AND" if len(flattened) == 1 else operator
+    return PrereqGroup(operator=canonical_operator, items=flattened)
 
 
 def _parse_leaf(text: str) -> PrereqGroup | None:

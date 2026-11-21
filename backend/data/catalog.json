@@ -1,284 +1,6 @@
 {
   "nodes": [
     {
-      "code": "ANTH 111a",
-      "data": {
-        "code": "ANTH 111a",
-        "title": "Aging in Cross-Cultural Perspective",
-        "description": "Examines the meanings and social arrangements given to aging in a diversity of societies, including the U.S., India, Japan and China. Key themes include: the diverse ways people envision and organize the life course, scholarly and popular models of successful aging, the medicalization of aging in the U.S., cultural perspectives on dementia, and the ways national aging policies and laws are profoundly influenced by particular cultural models. Usually offered every second year.",
-        "core_req": [
-          "djw",
-          "nw",
-          "ss",
-          "wi"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "ANTH 154a",
-      "data": {
-        "code": "ANTH 154a",
-        "title": "Culture and Mental Illness",
-        "description": "Without underestimating the importance of biological causes and treatments, this course challenges the hegemony of bio-medical models in psychiatry by seeking to conceptualize emotional problems and mental illness as historically situated and culturally constructed. Examines how factors related to political circumstances, social institutions, religious belief systems, socio-economic status, and ethnic background participate in shaping forms of distress and the ways they are dealt with in various socio-cultural settings. The course will also consider alternative therapies such as art therapy, community-based treatments, and culturally specific approaches to emotional healing and accommodation. Usually offered every third year.",
-        "core_req": [
-          "ss",
-          "wi"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "ANTH 155b",
-      "data": {
-        "code": "ANTH 155b",
-        "title": "Psychological Anthropology",
-        "description": "An examination of the relationship between sociocultural systems and individual psychological processes with a critical evaluation of selected theories and studies bearing on this problem. Usually offered every second year.",
-        "core_req": [
-          "djw",
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "ANTH 165b",
-      "data": {
-        "code": "ANTH 165b",
-        "title": "Anthropology of Death and Dying",
-        "description": "Explores how different societies, including our own, conceptualize death and dying. Topics include the cultural construction of death, the effects of death on the social fabric, mourning and bereavement, and medical issues relating to the end of life. Usually offered every third year.",
-        "core_req": [
-          "djw",
-          "nw",
-          "ss",
-          "wi"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "BIOL 100b",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 105b",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 122a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 128a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 12a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 14a",
-      "data": {
-        "code": "BIOL 14a",
-        "title": "Genetics and Genomics",
-        "description": "Studies fundamentals of genetics, molecular biology and genomics through analytical thinking and problem-solving. Topics include heredity, meiosis, molecular basis of phenotypic variations, and an introduction to tools and techniques used by past and current researchers in genetics and molecular biology . Usually offered every semester.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "BIOL 15b",
-      "data": {
-        "code": "BIOL 15b",
-        "title": "Cells and Organisms",
-        "description": "Introduces contemporary biology with an emphasis on proteins, cells, and tissues. Topics include molecular interactions and forces essential for the forms and functions of macromolecules, organelles, and cells, the integration of cells into tissues, and cellular metabolic processes. The course is intended to prepare students to understand the biology of everyday life, and to provide a strong foundation for those who continue to study the life sciences. Usually offered every semester.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "BIOL 16a",
-      "data": {
-        "code": "BIOL 16a",
-        "title": "Evolution and Biodiversity",
-        "description": "\"Nothing in biology makes sense except in the light of evolution,\" the geneticist Theodosius Dobzhansky said famously. Evolution is the unifying theory of biology because it explains both the unity and diversity of life. This course examines processes and patterns of evolution. Specific topics include the history of Earth and life, evolution and its mechanisms, phylogenetic trees, and the diversity of life. We will take time to read Darwin’s On the Origin of Species and end with a discussion of human evolution and the impact we are having on the planet. Usually offered every fall.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "BIOL 18a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 18b",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BIOL 51a",
-      "data": {
-        "code": "BIOL 51a",
-        "title": "Biostatistics",
-        "description": "An introductory level biostatistics class providing an overview to statistical methods used in biological and medical research. Topics include descriptive statistics, elementary probability theory, commonly observed distributions, basic concepts of statistical inference, hypothesis testing, regression, as well as analysis of variance. Basic statistical analysis using the R software package will be introduced. Usually offered every year.",
-        "core_req": [
-          "dl",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            "BIOL 14a",
-            "BIOL 15b"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "BUS 109a",
-      "data": {
-        "code": "BUS 109a",
-        "title": "Human Psychology and Financial Decision Making",
-        "description": "Behavioral Economics and Finance applies insights from psychology to understand the observed behavior of people and markets. It is traditional in economics and finance to assume that economic agents are 'perfectly rational,' meaning they make decisions in accordance with logic and statistics textbooks, they see the world accurately, they have perfect recall, and they are perfectly selfish. This approach has provided insights of great practical value and explains a lot of what we know about financial markets and corporate decisions, but it leaves much of the real world unexplained. Why do stock prices, house prices, and exchange rates sometimes go through bubbles, rising far higher than justified by fundamentals and then crashing? Why do retail investors trade too much, and why don't they diversify enough? Why don't people save enough for retirement? Usually offered every other year.",
-        "core_req": [
-          "ss"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "ECON 2a",
-            "ECON 10a",
-            "BUS 71a",
-            "FIN 103a",
-            "ECON 171a"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "BUS 10a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BUS 120a",
-      "data": {
-        "code": "BUS 120a",
-        "title": "Organizational Behavior in Business",
-        "description": "Covers the fundamentals of organizational behavior, including topics like leadership, work motivation, organizational culture, organizational structure, group dynamics, perception, and decision-making in a global environment. Assignments include individual and group project analyses focused on topical business issues using course concepts. Usually offered every semester.",
-        "core_req": [
-          "ss"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            "BUS 6a",
-            "BUS 10a"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "BUS 6a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "BUS 71a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "CHEM 11a",
-      "data": {
-        "code": "CHEM 11a",
-        "title": "General Chemistry I",
-        "description": "This course may not be taken for credit by students who have passed CHEM 15a in previous years. Four class hours and one sixty-minute structured study group session per week. The corresponding lab is CHEM 18a. Covers a wide array of topics, embracing aspects of descriptive, as well as quantitative, chemistry. No prior study of chemistry is assumed, as the course begins by looking at the atomic foundation of matter, the elements, and the organization of the periodic table, working its way up to studying how atoms are bonded together to form larger units of matter. Students who complete this course will have an understanding of the three major phases of matter--solids, liquids, and gasses--and how they behave, as well as a knowledge of the major types of chemical reactions and how to represent them. A strong focus is put on learning methods of creative problem-solving, using the material as a way to develop creative approaches to solving unfamiliar problems--a skill that carries students far beyond the confines of the classroom. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "CHEM 11b",
-      "data": {
-        "code": "CHEM 11b",
-        "title": "General Chemistry II",
-        "description": "Picks up where Chemistry 11a left off, advancing students' understanding of bonding models and molecular structure and exploring the basics of coordination chemistry. Three major quantitative topics are covered in the second half of General Chemistry'chemical equilibrium (including acid-base chemistry, solubility, and complex-ion formation), chemical kinetics, and thermodynamics. Other topics explored are electrochemistry and nuclear chemistry. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "CHEM 11a"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "CHEM 15a",
-      "data": {
-        "code": "CHEM 15a",
-        "title": "Intensive General Chemistry I",
-        "description": "This course may not be taken for credit by students who have passed CHEM 11a in previous years. Three class hours and one recitation per week. The corresponding laboratory is CHEM 19a. An advanced version of general chemistry for students with good preparation in math and chemistry in high school. Topics include chemical stoichiometry, chemical bonding from a classical and quantum mechanical perspective, gasses, thermochemistry, solutions, states of matter, atomic structure and periodic properties. Real world examples are used to demonstrate the concepts. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "CHEM 15b",
-      "data": {
-        "code": "CHEM 15b",
-        "title": "Intensive General Chemistry II",
-        "description": "A continuation of CHEM 15a. Topics include an introduction to thermodynamics, chemical equilibria, including acid-base and solubility equilibria, electrochemistry, chemical kinetics, nuclear chemistry, and special topics. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "CHEM 15a"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
       "code": "COSI 101a",
       "data": {
         "code": "COSI 101a",
@@ -319,14 +41,21 @@
       "data": {
         "code": "COSI 104a",
         "title": "Introduction to Machine Learning",
-        "description": "Cannot be taken by students who completed COSI/ECON 148b or ECON 148b.",
+        "description": "",
         "core_req": [
           "sn"
         ],
         "pre_req": {
-          "operator": "AND",
+          "operator": "OR",
           "items": [
-            "COSI 12b"
+            {
+              "operator": "AND",
+              "items": [
+                "COSI 12b",
+                "ECON 148b"
+              ]
+            },
+            "ECON 148b"
           ]
         }
       },
@@ -355,9 +84,14 @@
       "data": {
         "code": "COSI 107a",
         "title": "Introduction to Computer Security",
-        "description": "COSI 12b.",
+        "description": "",
         "core_req": [],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 12b"
+          ]
+        }
       },
       "is_external": false
     },
@@ -414,12 +148,17 @@
       "data": {
         "code": "COSI 114a",
         "title": "Fundamentals of Natural Language Processing I",
-        "description": "COSI 12b or enrollment in the Master of Science in Computational Linguistics program. LING 100a is recommended but not required.",
+        "description": "",
         "core_req": [
           "dl",
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 12b"
+          ]
+        }
       },
       "is_external": false
     },
@@ -428,12 +167,23 @@
       "data": {
         "code": "COSI 115b",
         "title": "Fundamentals of Natural Language Processing II",
-        "description": "COSI 114a, plus at least one of LING 160b, MATH 10a, MATH 10b, MATH 15a, MATH 20a, MATH 22a, or equivalent knowledge.",
+        "description": "",
         "core_req": [
           "dl",
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 114a",
+            "LING 160b",
+            "MATH 10a",
+            "MATH 10b",
+            "MATH 15a",
+            "MATH 20a",
+            "MATH 22a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -442,11 +192,12 @@
       "data": {
         "code": "COSI 116a",
         "title": "Information Visualization",
-        "description": "Only MS4 students without COSI 12b can register with approval of the instructor.",
+        "description": "",
         "core_req": [],
         "pre_req": {
           "operator": "AND",
           "items": [
+            "COSI 12b",
             "COSI 12b"
           ]
         }
@@ -458,11 +209,16 @@
       "data": {
         "code": "COSI 119a",
         "title": "Autonomous Robotics",
-        "description": "COSI 21a, or instructor permission. Become part of the team developing 'Campus Rover', our long term project. Explore the fundamental 'big questions' in robotics: How do robots know what to do? How do they see the world? How do they know where they are? How do they know where to go? How do they control their bodies? How should robots behave around people? How can we get them to work together? Learn and understand Robot Operating System (ROS) and how software for robots is built. Solve gradually more advanced robotic problems, work with real robots in our Robotics Lab. This is a hands-on course, emphasizing real world implementations. Usually offered every year.",
+        "description": "Become part of the team developing 'Campus Rover', our long term project. Explore the fundamental 'big questions' in robotics: How do robots know what to do? How do they see the world? How do they know where they are? How do they know where to go? How do they control their bodies? How should robots behave around people? How can we get them to work together? Learn and understand Robot Operating System (ROS) and how software for robots is built. Solve gradually more advanced robotic problems, work with real robots in our Robotics Lab. This is a hands-on course, emphasizing real world implementations. Usually offered every year.",
         "core_req": [
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 21a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -579,12 +335,31 @@
       "data": {
         "code": "COSI 126a",
         "title": "Unsupervised Learning and Data Mining",
-        "description": "COSI 21a, COSI 104a, and either MATH 15a or MATH 22a. MATH 124a or knowledge of optimization is recommended.",
+        "description": "",
         "core_req": [
           "oc",
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 21a",
+            "COSI 104a",
+            {
+              "operator": "OR",
+              "items": [
+                "MATH 15a",
+                {
+                  "operator": "AND",
+                  "items": [
+                    "MATH 22a",
+                    "MATH 124a"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       },
       "is_external": false
     },
@@ -637,7 +412,7 @@
           "wi"
         ],
         "pre_req": {
-          "operator": "OR",
+          "operator": "AND",
           "items": [
             "COSI 10a"
           ]
@@ -655,7 +430,7 @@
           "sn"
         ],
         "pre_req": {
-          "operator": "OR",
+          "operator": "AND",
           "items": [
             "COSI 29a"
           ]
@@ -687,11 +462,17 @@
       "data": {
         "code": "COSI 132a",
         "title": "Information Retrieval",
-        "description": "COSI 21a and either COSI 114a or strong Python programming skills.",
+        "description": "",
         "core_req": [
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 21a",
+            "COSI 114a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -731,11 +512,16 @@
       "data": {
         "code": "COSI 136a",
         "title": "Automatic Speech Recognition",
-        "description": "114a or permission of the instructor. Charts the evolution of automatic speech recognition by exploring the central question: What does it mean to statistically model speech? We begin with the foundational HMM-GMM tradition, which treated speech as a sequence of acoustic events modeled by probabilistic state machines. These acoustic models were historically guided by separate n-gram language models that imposed statistical constraints on word order. We then pivot to the modern deep learning era, examining how neural network architectures—which leverage components like attention, convolutions, and recurrent layers—revolutionized feature representation and sequential modeling to learn a single, unified statistical representation directly from audio. Usually offered every year.",
+        "description": "Charts the evolution of automatic speech recognition by exploring the central question: What does it mean to statistically model speech? We begin with the foundational HMM-GMM tradition, which treated speech as a sequence of acoustic events modeled by probabilistic state machines. These acoustic models were historically guided by separate n-gram language models that imposed statistical constraints on word order. We then pivot to the modern deep learning era, examining how neural network architectures—which leverage components like attention, convolutions, and recurrent layers—revolutionized feature representation and sequential modeling to learn a single, unified statistical representation directly from audio. Usually offered every year.",
         "core_req": [
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 114a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -762,13 +548,19 @@
       "data": {
         "code": "COSI 142a",
         "title": "Embedded Systems Development",
-        "description": "COSI 10a and COSI 131a.",
+        "description": "",
         "core_req": [
           "oc",
           "sn",
           "wi"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 10a",
+            "COSI 131a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -795,11 +587,23 @@
       "data": {
         "code": "COSI 144b",
         "title": "Advanced Topics in Security and Privacy",
-        "description": "COSI 131a and either COSI 107a or COSI 141a.",
+        "description": "",
         "core_req": [
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 131a",
+            {
+              "operator": "OR",
+              "items": [
+                "COSI 107a",
+                "COSI 141a"
+              ]
+            }
+          ]
+        }
       },
       "is_external": false
     },
@@ -1014,11 +818,18 @@
       "data": {
         "code": "COSI 212b",
         "title": "Interactive Machine Learning Systems",
-        "description": "COSI 21a, COSI 104a, and COSI 116a.",
+        "description": "",
         "core_req": [
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "COSI 21a",
+            "COSI 104a",
+            "COSI 116a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -1038,7 +849,7 @@
       "data": {
         "code": "COSI 217a",
         "title": "Topics in Adaptive Systems",
-        "description": "123a are recommended but not required . The course can be repeated for credit with the approval of the instructor if the student has not previously taken the course covering the same topic.",
+        "description": "",
         "core_req": [],
         "pre_req": {
           "operator": "OR",
@@ -1049,7 +860,8 @@
                 "COSI 21a",
                 "COSI 101a"
               ]
-            }
+            },
+            "COSI 123a"
           ]
         }
       },
@@ -1097,11 +909,17 @@
       "data": {
         "code": "COSI 230b",
         "title": "Natural Language Annotation for Machine Learning",
-        "description": "Either COSI 115b, or COSI 114a plus concurrent enrollment in COSI 115b. Studies corpus linguistics, the computational study of any naturally occurring fragment of language, a key area for data mining, information extraction, and machine learning. Students model, annotate, train, test, evaluate, and revise their own corpus for machine learning. Usually offered every second year.",
+        "description": "Studies corpus linguistics, the computational study of any naturally occurring fragment of language, a key area for data mining, information extraction, and machine learning. Students model, annotate, train, test, evaluate, and revise their own corpus for machine learning. Usually offered every second year.",
         "core_req": [
           "sn"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "OR",
+          "items": [
+            "COSI 115b",
+            "COSI 114a"
+          ]
+        }
       },
       "is_external": false
     },
@@ -1326,85 +1144,9 @@
       "is_external": false
     },
     {
-      "code": "ECON 10a",
+      "code": "ECON 148b",
       "data": null,
       "is_external": true
-    },
-    {
-      "code": "ECON 171a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "ECON 2a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "ECON 83a",
-      "data": {
-        "code": "ECON 83a",
-        "title": "Statistics for Economic Analysis",
-        "description": "May not be taken concurrently with ECON 184b or repeated by students after the successful completion of ECON 184b. A first course in statistical inference. Topics include descriptive statistics, probability, normal and binomial distributions, sampling distributions, point and interval estimation, properties of estimators, hypothesis testing, regression, and analysis of variance. Usually offered every semester.",
-        "core_req": [
-          "dl",
-          "qr",
-          "ss"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "ECON 2a",
-            "ECON 10a"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "ED 173b",
-      "data": {
-        "code": "ED 173b",
-        "title": "The Psychology of Love: Education for Close Relationships",
-        "description": "Students will be selected after the submission of a sample of writing on adult loving relationships. What is love? How does it develop? How do psychologists study how people think, feel and behave in close relationships? These questions will guide our inquiry and inform our guiding question: how can we educate young people to better care for their friends, lovers and intimates? Usually offered every year.",
-        "core_req": [
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "FIN 103a",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "HSSP 115b",
-      "data": {
-        "code": "HSSP 115b",
-        "title": "Perspectives on Behavioral Health: Alcohol, Drugs, and Mental Health",
-        "description": "A survey course which focuses on the science and biological basis of substance use and mental disorders, and linkages between behavioral health and general health. Consequences of behavioral health on society are discussed. Policy responses and the treatment system are assessed for their effectiveness. Usually offered every year.",
-        "core_req": [
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "LGLS 142b",
-      "data": {
-        "code": "LGLS 142b",
-        "title": "Law and Psychology",
-        "description": "Examines a psychological perspective on the behavior of key players in the legal system, focusing on the trial process. Explores the tension between human behavior and legal ideals of objectivity, based on current research, emphasizing biases leading to miscarriages of justice. Examines areas for reform, including current debates, review of new and proposed legislation, pending cases, and emerging issues in psychological research. Usually offered every year.",
-        "core_req": [
-          "deis-us",
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
     },
     {
       "code": "LING 130a",
@@ -1412,32 +1154,9 @@
       "is_external": true
     },
     {
-      "code": "LING 173a",
-      "data": {
-        "code": "LING 173a",
-        "title": "Psycholinguistics",
-        "description": "Open to all students.",
-        "core_req": [
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "LING 197a",
-      "data": {
-        "code": "LING 197a",
-        "title": "Language Acquisition and Development",
-        "description": "Open to all students.",
-        "core_req": [
-          "dl",
-          "oc",
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
+      "code": "LING 160b",
+      "data": null,
+      "is_external": true
     },
     {
       "code": "MATH 10a",
@@ -1450,100 +1169,14 @@
       "is_external": true
     },
     {
-      "code": "MATH 122a",
-      "data": {
-        "code": "MATH 122a",
-        "title": "Numerical Methods and Big Data",
-        "description": "Introduces fundamental techniques of numerical linear algebra widely used for data science and scientific computing. The purpose of this course is to introduce methods that are useful in applications and research. Usually offered every fall.",
-        "core_req": [
-          "dl",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            {
-              "operator": "OR",
-              "items": [
-                "MATH 15a",
-                {
-                  "operator": "AND",
-                  "items": [
-                    "MATH 22a",
-                    "MATH 20a"
-                  ]
-                },
-                "MATH 22b"
-              ]
-            }
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
       "code": "MATH 124a",
-      "data": {
-        "code": "MATH 124a",
-        "title": "Optimization",
-        "description": "Explores the theory of mathematical optimization and its fundamental algorithms, emphasizing problems arising in machine learning, economics, and operations research. Topics include linear and integer programming, convex analysis, and duality. Usually offered every second year.",
-        "core_req": [
-          "dl",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            {
-              "operator": "OR",
-              "items": [
-                "MATH 15a",
-                "MATH 22a"
-              ]
-            },
-            {
-              "operator": "OR",
-              "items": [
-                "MATH 20a",
-                "MATH 22b"
-              ]
-            },
-            "MATH 23b"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "MATH 125a",
-      "data": {
-        "code": "MATH 125a",
-        "title": "Mathematics for Machine Learning",
-        "description": "Prerequisites : MATH 15a (or MATH 22a), MATH 20a (or MATH 22b), and MATH 36a.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
+      "data": null,
+      "is_external": true
     },
     {
       "code": "MATH 15a",
-      "data": {
-        "code": "MATH 15a",
-        "title": "Linear Algebra",
-        "description": "Matrices, determinants, linear equations, vector spaces, eigenvalues, quadratic forms, linear programming. Emphasis on techniques and applications. Usually offered every semester.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "MATH 5a"
-          ]
-        }
-      },
-      "is_external": false
+      "data": null,
+      "is_external": true
     },
     {
       "code": "MATH 20a",
@@ -1552,29 +1185,6 @@
     },
     {
       "code": "MATH 22a",
-      "data": {
-        "code": "MATH 22a",
-        "title": "Honors Linear Algebra",
-        "description": "Students may take MATH 15a or MATH 22a for credit, but not both. MATH 22a covers linear algebra. The material is similar to MATH 15a but with some additional content, a more theoretical emphasis, and more attention to proofs. Usually offered every fall.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "MATH 22b",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "MATH 23b",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "MATH 5a",
       "data": null,
       "is_external": true
     },
@@ -1584,188 +1194,19 @@
       "is_external": true
     },
     {
-      "code": "NBIO 136b",
-      "data": {
-        "code": "NBIO 136b",
-        "title": "Computational Neuroscience",
-        "description": "MATH 10a or higher and one of the following: NBIO 140b/240b, PHYS 10b/11b/15b, BIOL 107a, or any COSI course.",
-        "core_req": [
-          "dl",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
       "code": "NBIO 140b",
-      "data": {
-        "code": "NBIO 140b",
-        "title": "Principles of Neuroscience",
-        "description": "",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            "BIOL 15b"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "NBIO 142b",
-      "data": {
-        "code": "NBIO 142b",
-        "title": "Circadian Rhythms and Sleep",
-        "description": "Explores via some lecturing, but predominantly discussion of papers from the primary literature, what we know about circadian rhythms and sleep in different organisms. We will discuss the molecular, cellular and circuitry control of rhythms and sleep as well as their behavioral and physiological consequences. Usually offered every second year.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "NBIO 140b",
-            "NBIO 240a",
-            "BIOL 105b"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "NBIO 143b",
-      "data": {
-        "code": "NBIO 143b",
-        "title": "Developmental Neurobiology",
-        "description": "Discusses the molecular mechanisms used in the development of the nervous system in both invertebrate and vertebrate experimental systems. Topics include determination of neuronal cell fates, axon growth and guidance, plasticity during development, and mechanisms responsible for generation of connectivity in the nervous system. This course emphasizes reading of original scientific research papers and class discussion and oral presentations. If oversubscribed, preference from the waitlist will be given based on seniority. Usually offered every second year.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            "BIOL 14a",
-            "BIOL 15b",
-            {
-              "operator": "OR",
-              "items": [
-                "BIOL 12a",
-                "BIOL 18b"
-              ]
-            }
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "NBIO 145b",
-      "data": {
-        "code": "NBIO 145b",
-        "title": "Circuits and Systems",
-        "description": "Explores fundamental questions in circuit-and systems-level neuroscience. We will take a systems-level perspective to explore how the brain supports behavior and cognition. The course emphasizes reading and presenting original papers, and writing summaries of original papers. Students will read and discuss seminal and current findings to understand how the brain represents and perceives the external environment, adapts and learns, executes control, and uses internal representations to make decisions and drive behavior. The focus will be on underlying circuits, neural representations, and neurophysiological mechanisms. Emphasis will be on bridging across these levels, and on critical analysis and synthesis. Usually offered every year.",
-        "core_req": [
-          "oc",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "NBIO 140b",
-            "NBIO 240a"
-          ]
-        }
-      },
-      "is_external": false
+      "data": null,
+      "is_external": true
     },
     {
       "code": "NBIO 146a",
-      "data": {
-        "code": "NBIO 146a",
-        "title": "The Neurobiology of Human Disease",
-        "description": "A lecture- and literature-based examination of the molecular, cellular, and circuit level mechanisms underlying neurological and psychiatric diseases . Usually offered every second year.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "BIOL 100b",
-            "BIOL 105b",
-            "BIOL 122a",
-            "BIOL 128a",
-            "NBIO 140b",
-            "NBIO 143b"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "NBIO 147a",
-      "data": {
-        "code": "NBIO 147a",
-        "title": "Genetics of Behavior",
-        "description": "Topics include function of genes, genetic pathways, and neurons in the generation of behavior. The use of genetics and genetic manipulations in the study of behavior in a range of experimental organisms will be emphasized. Course will be based on reading primary research articles and requires active participation in class discussions. A solid understanding of the fundamentals of genetics, molecular biology, and neuroscience is essential for this course. Usually offered every second year.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            "BIOL 14a",
-            "NBIO 140b",
-            {
-              "operator": "OR",
-              "items": [
-                "BIOL 12a",
-                "BIOL 18a"
-              ]
-            }
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "NBIO 148b",
-      "data": {
-        "code": "NBIO 148b",
-        "title": "Cellular and Circuit Mechanisms of Experience Dependent Plasticity",
-        "description": "",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "OR",
-          "items": [
-            "NBIO 140b",
-            "NBIO 240a"
-          ]
-        }
-      },
-      "is_external": false
+      "data": null,
+      "is_external": true
     },
     {
       "code": "NBIO 240a",
       "data": null,
       "is_external": true
-    },
-    {
-      "code": "NPHY 115a",
-      "data": {
-        "code": "NPHY 115a",
-        "title": "Dynamical Systems",
-        "description": "ATH 10a, b or equivalent; MATH 15a and/or some coding experience would be helpful. An introduction to the theory of nonlinear dynamical systems, including bifurcations, limit cycles, chaos, and coupled oscillators. Covers analytical, computational, and graphical methods of solving sets of nonlinear ordinary differential equations, as well as mathematical modeling of natural phenomena. Examples will be drawn from physics, chemistry, population biology, and neuroscience. Usually offered every third year.",
-        "core_req": [
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
     },
     {
       "code": "NPSY 116a",
@@ -1865,14 +1306,20 @@
       "data": {
         "code": "NPSY 139a",
         "title": "Memory and the Brain",
-        "description": "NBIO 140b or NPSY 11b, or permission of the instructor. Explores the nature and organization of memory in the brain. Readings from primary literature will give a deeper understanding of how the brain orchestrates memory, and the role of memory in learning, behavior and cognition. Usually offered every second year.",
+        "description": "Explores the nature and organization of memory in the brain. Readings from primary literature will give a deeper understanding of how the brain orchestrates memory, and the role of memory in learning, behavior and cognition. Usually offered every second year.",
         "core_req": [
           "oc",
           "sn",
           "ss",
           "wi"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "OR",
+          "items": [
+            "NBIO 140b",
+            "NPSY 11b"
+          ]
+        }
       },
       "is_external": false
     },
@@ -1923,12 +1370,18 @@
       "data": {
         "code": "NPSY 155a",
         "title": "Interpersonal Sensitivity",
-        "description": "PSYC 51a or equivalent, and PSYC 52 or NBIO 140b. Discusses social psychological and neuroscience research on how we understand, share and respond to the inner states of others. Implications for prosocial behavior and morality will be addressed. The focus is on interactive discussions and critical thinking about research findings. Usually offered every year.",
+        "description": "Discusses social psychological and neuroscience research on how we understand, share and respond to the inner states of others. Implications for prosocial behavior and morality will be addressed. The focus is on interactive discussions and critical thinking about research findings. Usually offered every year.",
         "core_req": [
           "sn",
           "ss"
         ],
-        "pre_req": null
+        "pre_req": {
+          "operator": "AND",
+          "items": [
+            "PSYC 51a",
+            "NBIO 140b"
+          ]
+        }
       },
       "is_external": false
     },
@@ -1937,7 +1390,7 @@
       "data": {
         "code": "NPSY 16a",
         "title": "Motor Control",
-        "description": "May not be taken for credit by those who have previously taken NPSY 116A. Surveys control of vertebrate posture and movement from various perspectives including muscle properties, reflex organization, central pattern generation, spatial representations, learning, and development. Emphasizes research in physiology, psychology, biomechanics, and computational theory. Usually offered every second year.",
+        "description": "Surveys control of vertebrate posture and movement from various perspectives including muscle properties, reflex organization, central pattern generation, spatial representations, learning, and development. Emphasizes research in physiology, psychology, biomechanics, and computational theory. Usually offered every second year.",
         "core_req": [
           "sn",
           "ss"
@@ -2154,167 +1607,9 @@
       "is_external": false
     },
     {
-      "code": "PHIL 106b",
-      "data": {
-        "code": "PHIL 106b",
-        "title": "Mathematical Logic",
-        "description": "We continue our rigorous investigation of logic that we began in Phil6A by studying the metatheory of formal systems. We begin with an introduction to sets, relations, and functions, after which we prove the Soundness, Completeness, and Löwenheim-Skolem Theorems for First-Order Logic. We end by examining Turing machines in order to introduce students to the notions of computability and undecidability, and to prepare them for the more advanced study of Gödel's Incompleteness Theorems. Usually offered every second year.",
-        "core_req": [
-          "hum",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHIL 123b",
-      "data": {
-        "code": "PHIL 123b",
-        "title": "Neuroethics",
-        "description": "Focuses on the philosophical and ethical implications that arise from advances in neuroscience. We will investigate questions like: What are the evolutionary origins of moral judgment? Does evolutionary theory shed light on morality? Do our moral motivations derive from reason or pre-reflective intuition? Do psychopaths have moral responsibility? Do we have free will? Is there an obligation to enhance ourselves? Should drugs be used to enhance mental functioning? Is it moral to grow human organs in animals for purposes of transplantation? Usually offered every third year.",
-        "core_req": [
-          "hum"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
       "code": "PHIL 6a",
       "data": null,
       "is_external": true
-    },
-    {
-      "code": "PHYS 10a",
-      "data": {
-        "code": "PHYS 10a",
-        "title": "Introduction to Physical Laws and Phenomena I",
-        "description": "Usually taken with PHYS 18a.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHYS 10b",
-      "data": {
-        "code": "PHYS 10b",
-        "title": "Introduction to Physical Laws and Phenomena II",
-        "description": "Usually taken with PHYS 18b.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHYS 11a",
-      "data": {
-        "code": "PHYS 11a",
-        "title": "Introductory Physics I",
-        "description": "Corequisite: MATH 10a or the equivalent. Usually taken with PHYS 19a. An introduction to Newtonian mechanics with applications to several topics. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHYS 11b",
-      "data": {
-        "code": "PHYS 11b",
-        "title": "Introductory Physics II",
-        "description": "Corequisite: MATH 10b or the equivalent. Usually taken with PHYS 19b. Prerequisite: PHYS 11a or equivalent. An introduction to electricity and magnetism and the special theory of relativity. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHYS 15a",
-      "data": {
-        "code": "PHYS 15a",
-        "title": "Advanced Introductory Physics I",
-        "description": "Corequisite: MATH 10b or the equivalent. Usually taken with PHYS 19a. An advanced version of PHYS 11a for students with advanced preparation in physics and mathematics. An introduction to Newtonian mechanics with special applications to several topics. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHYS 15b",
-      "data": {
-        "code": "PHYS 15b",
-        "title": "Advanced Introductory Physics II",
-        "description": "An advanced version of PHYS 11b for students with good preparation in physics and mathematics. An introduction to electricity and magnetism and the special theory of relativity for students with advanced preparation. Usually offered every year.",
-        "core_req": [
-          "qr",
-          "sn"
-        ],
-        "pre_req": {
-          "operator": "AND",
-          "items": [
-            {
-              "operator": "OR",
-              "items": [
-                "PHYS 11a",
-                "PHYS 15a"
-              ]
-            },
-            "MATH 10b",
-            "PHYS 19b"
-          ]
-        }
-      },
-      "is_external": false
-    },
-    {
-      "code": "PHYS 19b",
-      "data": null,
-      "is_external": true
-    },
-    {
-      "code": "POL 123a",
-      "data": {
-        "code": "POL 123a",
-        "title": "Seminar: Political Psychology",
-        "description": "Open to juniors, seniors, and graduate students. Explores public opinion, political socialization, and political behavior through the lens of psychology. Applying psychological theory to traditional topics in political science is emphasized. Usually offered every year.",
-        "core_req": [
-          "dl",
-          "ss",
-          "wi"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
-    },
-    {
-      "code": "POL 137b",
-      "data": {
-        "code": "POL 137b",
-        "title": "Seminar: Psychology of Political Violence",
-        "description": "Why do people become terrorists? Social scientists argue that organizations use terrorism because it is a rational means for obtaining their objectives. But why do individuals sacrifice themselves for a cause? Drawing on behavioral economics and criminal psychology in addition to political sociology, the course will review new approaches to the study of extreme political violence. Usually offered every second year.",
-        "core_req": [
-          "dl",
-          "ss"
-        ],
-        "pre_req": null
-      },
-      "is_external": false
     },
     {
       "code": "PSYC 10a",
@@ -2435,7 +1730,7 @@
           "sn"
         ],
         "pre_req": {
-          "operator": "OR",
+          "operator": "AND",
           "items": [
             "PSYC 52a"
           ]
@@ -2521,7 +1816,7 @@
       "data": {
         "code": "PSYC 161a",
         "title": "Clinical Psychology Practicum I",
-        "description": "Interested students should contact the instructor to schedule an interview before registering for this class. In conjunction with PSYC 161b, provides intensive supervised experience in mental health intervention. Students serve in helping roles as volunteers for eight hours a week in social service and mental health programs. They relate their experience to empirical and literary readings within the context of group supervision in weekly seminars. Usually offered every year.",
+        "description": "In conjunction with PSYC 161b, provides intensive supervised experience in mental health intervention. Students serve in helping roles as volunteers for eight hours a week in social service and mental health programs. They relate their experience to empirical and literary readings within the context of group supervision in weekly seminars. Usually offered every year.",
         "core_req": [
           "ss"
         ],
@@ -2642,7 +1937,7 @@
       "data": {
         "code": "PSYC 215a",
         "title": "Multivariate Statistics I: Applied Structural Equation Modeling",
-        "description": "Knowledge of hypothesis testing and the basics of linear modeling such as ANOVA or simple linear regression. Covers theory, methods, and applications of structural equation modeling (SEM) using R (lavaan package). Introduces the conceptual and procedural principles underlying SEM, enables students to analyze data by using SEM methods, and exposes students to SEM techniques used in the literature. Usually offered every second year.",
+        "description": "Covers theory, methods, and applications of structural equation modeling (SEM) using R (lavaan package). Introduces the conceptual and procedural principles underlying SEM, enables students to analyze data by using SEM methods, and exposes students to SEM techniques used in the literature. Usually offered every second year.",
         "core_req": [],
         "pre_req": null
       },
@@ -2653,7 +1948,7 @@
       "data": {
         "code": "PSYC 216a",
         "title": "Multivariate Statistics II: Applied Multilevel Hierarchical Linear Models",
-        "description": "Knowledge of hypothesis testing and the basics of linear modeling such as ANOVA or simple linear regression. Acquaints students with the basic theory, methods, and most importantly, applications of multilevel models (hierarchical linear models). This course is designed to introduce the conceptual and procedural principles underlying multilevel modeling; enable students to analyze data by using the multilevel modeling methods; and expose students to the literature in which the techniques have been used. R/Rstudio is the teaching platform. Usually offered every second year.",
+        "description": "Acquaints students with the basic theory, methods, and most importantly, applications of multilevel models (hierarchical linear models). This course is designed to introduce the conceptual and procedural principles underlying multilevel modeling; enable students to analyze data by using the multilevel modeling methods; and expose students to the literature in which the techniques have been used. R/Rstudio is the teaching platform. Usually offered every second year.",
         "core_req": [],
         "pre_req": null
       },
@@ -3090,7 +2385,7 @@
           "ss"
         ],
         "pre_req": {
-          "operator": "OR",
+          "operator": "AND",
           "items": [
             "PSYC 10a"
           ]
@@ -3194,106 +2489,6 @@
   ],
   "edges": [
     {
-      "source": "BIOL 100b",
-      "target": "NBIO 146a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 105b",
-      "target": "NBIO 142b",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 105b",
-      "target": "NBIO 146a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 122a",
-      "target": "NBIO 146a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 128a",
-      "target": "NBIO 146a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 12a",
-      "target": "NBIO 143b",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 12a",
-      "target": "NBIO 147a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 14a",
-      "target": "BIOL 51a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 14a",
-      "target": "NBIO 143b",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 14a",
-      "target": "NBIO 147a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 15b",
-      "target": "BIOL 51a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 15b",
-      "target": "NBIO 140b",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 15b",
-      "target": "NBIO 143b",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 18a",
-      "target": "NBIO 147a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BIOL 18b",
-      "target": "NBIO 143b",
-      "line_style": "solid"
-    },
-    {
-      "source": "BUS 10a",
-      "target": "BUS 120a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BUS 6a",
-      "target": "BUS 120a",
-      "line_style": "solid"
-    },
-    {
-      "source": "BUS 71a",
-      "target": "BUS 109a",
-      "line_style": "solid"
-    },
-    {
-      "source": "CHEM 11a",
-      "target": "CHEM 11b",
-      "line_style": "solid"
-    },
-    {
-      "source": "CHEM 15a",
-      "target": "CHEM 15b",
-      "line_style": "solid"
-    },
-    {
       "source": "COSI 101a",
       "target": "COSI 217a",
       "line_style": "solid"
@@ -3310,6 +2505,11 @@
     },
     {
       "source": "COSI 104a",
+      "target": "COSI 126a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 104a",
       "target": "COSI 159a",
       "line_style": "solid"
     },
@@ -3321,6 +2521,16 @@
     {
       "source": "COSI 104a",
       "target": "COSI 166b",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 104a",
+      "target": "COSI 212b",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 107a",
+      "target": "COSI 144b",
       "line_style": "solid"
     },
     {
@@ -3340,7 +2550,17 @@
     },
     {
       "source": "COSI 10a",
+      "target": "COSI 142a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 10a",
       "target": "COSI 159a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 114a",
+      "target": "COSI 115b",
       "line_style": "solid"
     },
     {
@@ -3350,7 +2570,22 @@
     },
     {
       "source": "COSI 114a",
+      "target": "COSI 132a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 114a",
+      "target": "COSI 136a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 114a",
       "target": "COSI 166b",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 114a",
+      "target": "COSI 230b",
       "line_style": "solid"
     },
     {
@@ -3360,7 +2595,17 @@
     },
     {
       "source": "COSI 115b",
+      "target": "COSI 230b",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 115b",
       "target": "COSI 231a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 116a",
+      "target": "COSI 212b",
       "line_style": "solid"
     },
     {
@@ -3371,6 +2616,11 @@
     {
       "source": "COSI 121b",
       "target": "COSI 135b",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 123a",
+      "target": "COSI 217a",
       "line_style": "solid"
     },
     {
@@ -3391,6 +2641,16 @@
     {
       "source": "COSI 12b",
       "target": "COSI 104a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 12b",
+      "target": "COSI 107a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 12b",
+      "target": "COSI 114a",
       "line_style": "solid"
     },
     {
@@ -3420,12 +2680,27 @@
     },
     {
       "source": "COSI 131a",
+      "target": "COSI 142a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 131a",
+      "target": "COSI 144b",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 131a",
       "target": "COSI 146a",
       "line_style": "solid"
     },
     {
       "source": "COSI 131a",
       "target": "COSI 147a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 141a",
+      "target": "COSI 144b",
       "line_style": "solid"
     },
     {
@@ -3450,6 +2725,11 @@
     },
     {
       "source": "COSI 21a",
+      "target": "COSI 119a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 21a",
       "target": "COSI 120a",
       "line_style": "solid"
     },
@@ -3465,6 +2745,11 @@
     },
     {
       "source": "COSI 21a",
+      "target": "COSI 126a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 21a",
       "target": "COSI 127b",
       "line_style": "solid"
     },
@@ -3476,6 +2761,11 @@
     {
       "source": "COSI 21a",
       "target": "COSI 131a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 21a",
+      "target": "COSI 132a",
       "line_style": "solid"
     },
     {
@@ -3496,6 +2786,11 @@
     {
       "source": "COSI 21a",
       "target": "COSI 180a",
+      "line_style": "solid"
+    },
+    {
+      "source": "COSI 21a",
+      "target": "COSI 212b",
       "line_style": "solid"
     },
     {
@@ -3544,33 +2839,8 @@
       "line_style": "solid"
     },
     {
-      "source": "ECON 10a",
-      "target": "BUS 109a",
-      "line_style": "solid"
-    },
-    {
-      "source": "ECON 10a",
-      "target": "ECON 83a",
-      "line_style": "solid"
-    },
-    {
-      "source": "ECON 171a",
-      "target": "BUS 109a",
-      "line_style": "solid"
-    },
-    {
-      "source": "ECON 2a",
-      "target": "BUS 109a",
-      "line_style": "solid"
-    },
-    {
-      "source": "ECON 2a",
-      "target": "ECON 83a",
-      "line_style": "solid"
-    },
-    {
-      "source": "FIN 103a",
-      "target": "BUS 109a",
+      "source": "ECON 148b",
+      "target": "COSI 104a",
       "line_style": "solid"
     },
     {
@@ -3581,6 +2851,16 @@
     {
       "source": "LING 130a",
       "target": "COSI 135b",
+      "line_style": "solid"
+    },
+    {
+      "source": "LING 160b",
+      "target": "COSI 115b",
+      "line_style": "solid"
+    },
+    {
+      "source": "MATH 10a",
+      "target": "COSI 115b",
       "line_style": "solid"
     },
     {
@@ -3625,12 +2905,27 @@
     },
     {
       "source": "MATH 10b",
-      "target": "PHYS 15b",
+      "target": "COSI 115b",
+      "line_style": "solid"
+    },
+    {
+      "source": "MATH 124a",
+      "target": "COSI 126a",
+      "line_style": "solid"
+    },
+    {
+      "source": "MATH 15a",
+      "target": "COSI 115b",
       "line_style": "solid"
     },
     {
       "source": "MATH 15a",
       "target": "COSI 123a",
+      "line_style": "solid"
+    },
+    {
+      "source": "MATH 15a",
+      "target": "COSI 126a",
       "line_style": "solid"
     },
     {
@@ -3639,13 +2934,8 @@
       "line_style": "solid"
     },
     {
-      "source": "MATH 15a",
-      "target": "MATH 122a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 15a",
-      "target": "MATH 124a",
+      "source": "MATH 20a",
+      "target": "COSI 115b",
       "line_style": "solid"
     },
     {
@@ -3654,53 +2944,23 @@
       "line_style": "solid"
     },
     {
-      "source": "MATH 20a",
-      "target": "MATH 122a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 20a",
-      "target": "MATH 124a",
+      "source": "MATH 22a",
+      "target": "COSI 115b",
       "line_style": "solid"
     },
     {
       "source": "MATH 22a",
       "target": "COSI 123a",
+      "line_style": "solid"
+    },
+    {
+      "source": "MATH 22a",
+      "target": "COSI 126a",
       "line_style": "solid"
     },
     {
       "source": "MATH 22a",
       "target": "COSI 165b",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 22a",
-      "target": "MATH 122a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 22a",
-      "target": "MATH 124a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 22b",
-      "target": "MATH 122a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 22b",
-      "target": "MATH 124a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 23b",
-      "target": "MATH 124a",
-      "line_style": "solid"
-    },
-    {
-      "source": "MATH 5a",
-      "target": "MATH 15a",
       "line_style": "solid"
     },
     {
@@ -3711,31 +2971,6 @@
     {
       "source": "MATH 8a",
       "target": "COSI 165b",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 140b",
-      "target": "NBIO 142b",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 140b",
-      "target": "NBIO 145b",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 140b",
-      "target": "NBIO 146a",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 140b",
-      "target": "NBIO 147a",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 140b",
-      "target": "NBIO 148b",
       "line_style": "solid"
     },
     {
@@ -3745,7 +2980,17 @@
     },
     {
       "source": "NBIO 140b",
+      "target": "NPSY 139a",
+      "line_style": "solid"
+    },
+    {
+      "source": "NBIO 140b",
       "target": "NPSY 154a",
+      "line_style": "solid"
+    },
+    {
+      "source": "NBIO 140b",
+      "target": "NPSY 155a",
       "line_style": "solid"
     },
     {
@@ -3769,28 +3014,8 @@
       "line_style": "solid"
     },
     {
-      "source": "NBIO 143b",
-      "target": "NBIO 146a",
-      "line_style": "solid"
-    },
-    {
       "source": "NBIO 146a",
       "target": "NPSY 141a",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 240a",
-      "target": "NBIO 142b",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 240a",
-      "target": "NBIO 145b",
-      "line_style": "solid"
-    },
-    {
-      "source": "NBIO 240a",
-      "target": "NBIO 148b",
       "line_style": "solid"
     },
     {
@@ -3806,6 +3031,11 @@
     {
       "source": "NPSY 11b",
       "target": "NPSY 116a",
+      "line_style": "solid"
+    },
+    {
+      "source": "NPSY 11b",
+      "target": "NPSY 139a",
       "line_style": "solid"
     },
     {
@@ -3846,21 +3076,6 @@
     {
       "source": "PHIL 6a",
       "target": "COSI 112a",
-      "line_style": "solid"
-    },
-    {
-      "source": "PHYS 11a",
-      "target": "PHYS 15b",
-      "line_style": "solid"
-    },
-    {
-      "source": "PHYS 15a",
-      "target": "PHYS 15b",
-      "line_style": "solid"
-    },
-    {
-      "source": "PHYS 19b",
-      "target": "PHYS 15b",
       "line_style": "solid"
     },
     {
@@ -4051,6 +3266,11 @@
     {
       "source": "PSYC 38a",
       "target": "NPSY 141a",
+      "line_style": "solid"
+    },
+    {
+      "source": "PSYC 51a",
+      "target": "NPSY 155a",
       "line_style": "solid"
     },
     {

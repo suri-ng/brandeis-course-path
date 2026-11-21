@@ -5,7 +5,7 @@ import re
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from bs4 import BeautifulSoup, Tag
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 from app.models import Course
 from app.services.prereq_parser import parse_prerequisites
@@ -20,14 +20,22 @@ class RawCourse:
     pre_req_text: str = ""
 
 
-COURSE_ENTRY_SELECTOR = "div.accordion__content > p"
+# Brandeis repeats courses in designation accordions such as "Writing
+# Intensive". Only parenthesized, number-range accordions are the canonical
+# course listings (for example, "(100-199) For Both ...").
+COURSE_ENTRY_SELECTOR = (
+    "div.accordion[id^='('] > div.accordion__content > p"
+)
 
 COURSE_HEADING_PATTERN = re.compile(
     r"^(?P<code>[A-Z]{2,5}\s+\d+[A-Za-z]?)\s+(?P<title>.+)$"
 )
 COURSE_LIKE_PREFIX = re.compile(r"^[A-Z]{2,5}\s+(?:\d[\w-]*|\?+)(?=\s|$)")
 WHITESPACE_PATTERN = re.compile(r"\s+")
-PREREQUISITE_PATTERN = re.compile(r"^Prerequisites?:\s*", re.IGNORECASE)
+PREREQUISITE_PATTERN = re.compile(
+    r"^Prerequisite(?:s|\(s\))?:\s*",
+    re.IGNORECASE,
+)
 
 
 class CourseParsingError(RuntimeError):
@@ -46,12 +54,31 @@ def _parse_course_heading(text: str) -> tuple[str, str] | None:
     return match.group("code"), match.group("title")
 
 
-def _entry_text_parts(entry: Tag) -> list[str]: # turn each entry into list of string lines
-    return [
-        normalized
-        for part in entry.get_text("\n", strip=True).splitlines()
-        if (normalized := _normalize_text(part))
-    ]
+def _entry_text_parts(entry: Tag) -> list[str]:
+    """Return text separated by HTML line breaks, not inline formatting tags.
+
+    ``Tag.get_text("\\n")`` inserts a newline at every text-node boundary. On
+    Brandeis pages, inline markup can split a code into nodes such as ``COSI``
+    and ``114a`` even though they are on the same visual line. Only ``<br>``
+    elements represent line boundaries in the course-detail paragraph.
+    """
+    parts: list[str] = []
+    current_part: list[str] = []
+
+    def finish_part() -> None:
+        normalized = _normalize_text(" ".join(current_part))
+        if normalized:
+            parts.append(normalized)
+        current_part.clear()
+
+    for descendant in entry.descendants:
+        if isinstance(descendant, Tag) and descendant.name == "br":
+            finish_part()
+        elif isinstance(descendant, NavigableString):
+            current_part.append(str(descendant))
+
+    finish_part()
+    return parts
 
 
 def _extract_raw_course(entry: Tag) -> RawCourse | None: #return singular RawCourse
