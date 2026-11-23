@@ -45,3 +45,33 @@ class Edge(BaseModel):
 class CourseGraph(BaseModel):
     nodes: list[Node]
     edges: list[Edge]
+
+    @model_validator(mode="after")
+    def validate_graph_references(self) -> Self:
+        node_codes = [node.code for node in self.nodes]
+        if len(node_codes) != len(set(node_codes)):
+            raise ValueError("Graph node codes must be unique.")
+
+        valid_codes = set(node_codes)
+        edge_pairs: set[tuple[str, str]] = set()
+
+        for edge in self.edges:
+            missing_codes = {
+                code
+                for code in (edge.source, edge.target)
+                if code not in valid_codes
+            }
+            if missing_codes:
+                missing = ", ".join(sorted(missing_codes))
+                raise ValueError(
+                    f"Graph edge refers to missing node code(s): {missing}."
+                )
+
+            pair = (edge.source, edge.target)
+            if pair in edge_pairs:
+                raise ValueError(
+                    f"Graph edges must be unique: {edge.source} -> {edge.target}."
+                )
+            edge_pairs.add(pair)
+
+        return self

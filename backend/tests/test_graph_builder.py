@@ -1,5 +1,9 @@
-from app.models import Course, Edge, PrereqGroup
+import pytest
+from pydantic import ValidationError
+
+from app.models import Course, CourseGraph, Edge, Node, PrereqGroup
 from app.services.graph_builder import build_course_graph
+from app.services.prereq_parser import parse_prerequisites
 
 
 def group(operator: str, *items: str | PrereqGroup) -> PrereqGroup:
@@ -172,3 +176,87 @@ def test_every_edge_endpoint_refers_to_an_existing_node() -> None:
     for edge in graph.edges:
         assert edge.source in node_codes
         assert edge.target in node_codes
+
+
+@pytest.mark.parametrize(
+    "prerequisite_tree",
+    [
+        group("AND", "COSI 21a", "COSI 29a"),
+        group("OR", "COSI 21a", "COSI 29a"),
+    ],
+)
+def test_and_and_or_groups_both_create_edges_for_their_references(
+    prerequisite_tree: PrereqGroup,
+) -> None:
+    graph = build_course_graph(
+        [course("COSI 123a", pre_req=prerequisite_tree)]
+    )
+
+    assert {edge.source for edge in graph.edges} == {"COSI 21a", "COSI 29a"}
+    assert all(edge.target == "COSI 123a" for edge in graph.edges)
+
+
+def test_unparseable_prerequisite_text_creates_no_false_edges() -> None:
+    parsed = parse_prerequisites("Requirements vary by topic.")
+
+    graph = build_course_graph(
+        [course("COSI 216a", pre_req=parsed)]
+    )
+
+    assert parsed is None
+    assert [node.code for node in graph.nodes] == ["COSI 216a"]
+    assert graph.edges == []
+
+
+@pytest.mark.parametrize(
+    "edge",
+    [
+        Edge(source="MATH 15a", target="COSI 123a", line_style="solid"),
+        Edge(source="COSI 123a", target="MATH 15a", line_style="solid"),
+    ],
+)
+def test_course_graph_rejects_edge_with_missing_endpoint(edge: Edge) -> None:
+    listed = course("COSI 123a")
+
+    with pytest.raises(ValidationError, match="missing node code.*MATH 15a"):
+        CourseGraph(
+            nodes=[Node(code=listed.code, data=listed)],
+            edges=[edge],
+        )
+
+
+def test_node_rejects_mismatched_node_and_course_codes() -> None:
+    with pytest.raises(ValidationError, match="code must match"):
+        Node(code="COSI 12b", data=course("COSI 10a"))
+
+
+def test_course_graph_rejects_duplicate_node_codes() -> None:
+    listed = course("COSI 10a")
+
+    with pytest.raises(ValidationError, match="node codes must be unique"):
+        CourseGraph(
+            nodes=[
+                Node(code=listed.code, data=listed),
+                Node(code=listed.code, data=listed),
+            ],
+            edges=[],
+        )
+
+
+def test_course_graph_rejects_duplicate_edges() -> None:
+    prerequisite = course("COSI 21a")
+    dependent = course("COSI 123a")
+    edge = Edge(
+        source=prerequisite.code,
+        target=dependent.code,
+        line_style="solid",
+    )
+
+    with pytest.raises(ValidationError, match="edges must be unique"):
+        CourseGraph(
+            nodes=[
+                Node(code=prerequisite.code, data=prerequisite),
+                Node(code=dependent.code, data=dependent),
+            ],
+            edges=[edge, edge],
+        )
