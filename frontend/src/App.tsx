@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 
 import { fetchCourseGraph } from './api/courses'
-import type { CourseGraph } from './types/course'
+import type { CourseGraph as CourseGraphData } from './types/course'
+import SubjectRoadmap from './components/SubjectRoadmap'
 
 import './App.css'
 
 function App() {
-  const [catalog, setCatalog] = useState<CourseGraph | null>(null)
+  const [catalog, setCatalog] = useState<CourseGraphData | null>(null)
   const [isLoading, setIsLoading] = useState(true)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   
@@ -71,10 +72,7 @@ function App() {
       <h1>Brandeis Course Path</h1>
 
       {catalog && (
-        <p>
-          Loaded {catalog.nodes.length} nodes and{' '}
-          {catalog.edges.length} edges.
-        </p>
+        <SubjectRoadmap catalog={catalog} />
       )}
     </main>
   )
