@@ -1,0 +1,129 @@
+<style>
+  #course-view-concepts {
+    --page: light-dark(#f4f6fa, #131a24);
+    --paper: light-dark(#fff, #1b2532);
+    --ink: light-dark(#17233b, #edf2fa);
+    --quiet: light-dark(#4f5e76, #acbbcf);
+    --rule: light-dark(#d5ddeb, #3a495d);
+    --wash: light-dark(#e8eefb, #263955);
+    --accent: light-dark(#24498c, #afcbff);
+    --spacing: 10px;
+  }
+  #course-view-concepts .design {
+    min-height: 475px; padding: 18px; box-sizing: border-box;
+    color: var(--ink); background: var(--page); border-radius: 12px;
+    font: 14px/1.45 system-ui, sans-serif;
+    overflow-wrap: anywhere;
+  }
+  #course-view-concepts header {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 6px 18px; border-bottom: 1px solid var(--rule);
+    padding-bottom: 10px; margin-bottom: 14px;
+  }
+  #course-view-concepts header span, #course-view-concepts small { color: var(--quiet); }
+  #course-view-concepts h2 { color: var(--ink); font: 600 20px/1.2 system-ui; margin: 4px 0 8px; }
+  #course-view-concepts h3 { color: var(--ink); font: 600 14px/1.4 system-ui; margin: 0; }
+  #course-view-concepts p { margin: 0; }
+  #course-view-concepts .split {
+    display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 14px; align-items: start;
+  }
+  #course-view-concepts .panel {
+    background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; padding: 12px;
+  }
+  #course-view-concepts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--spacing); }
+  #course-view-concepts .catalog li { padding: 8px; border-bottom: 1px solid var(--rule); }
+  #course-view-concepts .picked { color: var(--accent); background: var(--wash); border-radius: 4px; }
+  #course-view-concepts input { box-sizing: border-box; width: 100%; border: 1px solid var(--rule); border-radius: 5px; padding: 7px; background: var(--paper); color: var(--ink); }
+  #course-view-concepts .stack { display: grid; gap: var(--spacing); }
+  #course-view-concepts .rule {
+    border-inline-start: 3px solid var(--accent); padding: 6px 0 6px 10px;
+  }
+  #course-view-concepts .options {
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing); margin-top: 6px;
+  }
+  #course-view-concepts .options > div, #course-view-concepts .node {
+    padding: 7px; background: var(--wash); border-radius: 5px;
+  }
+  #course-view-concepts .map {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center; gap: var(--spacing);
+  }
+  #course-view-concepts .arrow { color: var(--accent); }
+  #course-view-concepts details { margin-top: 12px; }
+  #course-view-concepts details p { padding-top: 5px; }
+  #course-view-concepts summary { color: var(--accent); }
+  @media (max-width: 600px) {
+    #course-view-concepts .split, #course-view-concepts .map, #course-view-concepts .options { grid-template-columns: 1fr; }
+    #course-view-concepts .arrow { transform: rotate(90deg); justify-self: center; }
+    #course-view-concepts .design { min-height: 680px; }
+  }
+</style>
+<div class="viz-carousel" id="course-view-concepts" aria-label="Course path design concepts">
+  <section class="design" data-variant="Catalog + requirements" aria-label="Catalog and requirements">
+    <header><strong>Course Path</strong><span>Computer Science</span></header>
+    <div class="split">
+      <div class="panel stack">
+        <h3>Course search</h3>
+        <input type="search" aria-label="Example search for machine learning" value="machine learning" readonly>
+        <ul class="catalog">
+          <li class="picked"><strong>COSI 123a</strong><br>Statistical Machine Learning</li>
+          <li><strong>COSI 212b</strong><br>Interactive Machine Learning Systems</li>
+        </ul>
+      </div>
+      <div class="panel stack">
+        <small>COSI 123a</small>
+        <h2>Statistical Machine Learning</h2>
+        <div class="rule"><h3>Required courses</h3><p>COSI 21a · COSI 104a · MATH 8a</p></div>
+        <div class="rule">
+          <h3>Also choose one math option</h3>
+          <div class="options">
+            <div><strong>MATH 22a</strong></div>
+            <div><strong>MATH 15a and MATH 20a</strong><br><small>Both required for this option</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="design" data-variant="Focused map" aria-label="Focused prerequisite map" hidden>
+    <header><strong>Course Path</strong><span>Computer Science / Prerequisites</span></header>
+    <h2>Path to COSI 123a</h2>
+    <div class="map">
+      <div class="stack">
+        <div class="node">COSI 21a</div>
+        <div class="node">COSI 104a</div>
+        <div class="node">MATH 8a</div>
+        <div class="panel"><h3>Choose one math option</h3><p>MATH 22a <strong>or</strong> (MATH 15a <strong>and</strong> MATH 20a)</p></div>
+      </div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="panel"><h3>All four requirements</h3><small>Three courses + one math option</small></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div class="node"><h3>COSI 123a</h3><p>Statistical Machine Learning</p></div>
+    </div>
+  </section>
+  <section class="design" data-variant="Route comparison" aria-label="Route comparison" hidden>
+    <header><strong>Course Path</strong><span>Computer Science / Plan a route</span></header>
+    <div class="stack">
+      <div><small>Target · COSI 123a</small><h2>Statistical Machine Learning</h2></div>
+      <div class="panel"><h3>Shared requirements</h3><p>COSI 21a · COSI 104a · MATH 8a</p></div>
+      <div class="split">
+        <div class="panel"><h3>Route via MATH 22a</h3><details open><summary>Additional course</summary><p>MATH 22a</p></details></div>
+        <div class="panel"><h3>Route via MATH 15a and MATH 20a</h3><details open><summary>Additional courses</summary><p>MATH 15a and MATH 20a</p></details></div>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  (() => {
+    const concept = document.getElementById("course-view-concepts")
+    const state = { spacing: 10 }
+    function render() {
+      concept.style.setProperty("--spacing", state.spacing + "px")
+    }
+    render()
+    if (globalThis.Tweak) {
+      const tweak = new Tweak({ container: concept, onChange: render })
+      tweak.addSlider(state, "spacing", { label: "Spacing", min: 6, max: 20, unit: "px" })
+    }
+  })()
+</script>

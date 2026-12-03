@@ -1,6 +1,8 @@
 interface CourseNodeProps {
     code: string
-    title?: string 
+    title?: string
+    onSelect?: () => void
+    isSelected?: boolean
 }
 
 function abbreviateTitle(
@@ -11,15 +13,31 @@ function abbreviateTitle(
         return title
     }
 
-    return `${title.slice(0,maximumLength - 1).trimEnd()}...`
+    return `${title.slice(0, maximumLength - 1).trimEnd()}…`
 }
 
 function CourseNode({
     code,
     title,
-}: CourseNodeProps) { 
+    onSelect,
+    isSelected = false,
+}: CourseNodeProps) {
+    if (!onSelect) {
+        return (
+            <article className="course-card course-card--external" aria-label={`External prerequisite ${code}`}>
+                <strong className="course-card__code">{code}</strong>
+            </article>
+        )
+    }
+
     return (
-        <article className="course-card">
+        <button
+            type="button"
+            className="course-card nodrag"
+            aria-label={title ? `${code} — ${title}` : code}
+            aria-pressed={isSelected}
+            onClick={onSelect}
+        >
             <strong className="course-card__code">
                 {code}
             </strong>
@@ -32,7 +50,7 @@ function CourseNode({
                     {abbreviateTitle(title)}
                 </span>
             )}
-        </article>
+        </button>
     )
 }
 
