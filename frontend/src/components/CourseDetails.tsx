@@ -33,7 +33,7 @@ export default function CourseDetails({ course, onClear }: CourseDetailsProps) {
             <h3>Prerequisites</h3>
             {course.pre_req
                 ? <Prerequisites group={course.pre_req} />
-                : <p>No course prerequisites in the prepared catalog.</p>}
+                : <p>{course.pre_req_text || 'No course prerequisites in the prepared catalog.'}</p>}
         </aside>
     )
 }

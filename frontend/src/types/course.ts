@@ -11,6 +11,7 @@ export interface Course {
   description: string;
   core_req: string[];
   pre_req: PrereqGroup | null;
+  pre_req_text?: string | null;
 }
 
 export interface Node {
