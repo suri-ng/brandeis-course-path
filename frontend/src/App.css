@@ -10,6 +10,9 @@
 .course-search, .course-details {
   display: grid;
   gap: 0.5rem;
+}
+
+.course-search {
   margin-bottom: 0.75rem;
 }
 
@@ -29,11 +32,6 @@
 .course-search__results button {
   width: 100%;
   text-align: left;
-}
-
-.course-details {
-  border: 1px solid var(--border);
-  padding: 0.75rem;
 }
 
 .course-details button {
@@ -75,6 +73,33 @@
   color: var(--text-h);
 }
 
+.course-graph .course-level-heading {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-h);
+}
+
+.course-level-heading .react-flow__handle {
+  visibility: hidden;
+}
+
+.course-level-heading__content {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.course-level-heading__content h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
 .course-graph .course-flow-node--selected .course-card {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
@@ -101,6 +126,7 @@
 }
 
 button.course-card {
+  pointer-events: auto;
   cursor: pointer;
 }
 
@@ -123,8 +149,28 @@ button.course-card {
 }
 
 .course-graph {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   height: 75vh;
+}
+
+.course-selection-overlay {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-end: 1rem;
+  z-index: 10;
+  display: grid;
+  gap: 0.75rem;
+  width: min(22rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 0.65rem;
+  background: var(--bg);
+  box-shadow: var(--shadow);
 }
 .subject-switcher {
   display: flex;

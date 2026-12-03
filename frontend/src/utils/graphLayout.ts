@@ -1,147 +1,108 @@
 import dagre from 'dagre'
-import {
-    Position,
-    type Edge as FlowEdge,
-    type Node as FlowNode,
-} from '@xyflow/react'
+import type { CourseGraph, Node } from '../types/course'
 
-const NODE_WIDTH = 220
-const NODE_HEIGHT = 56
-const COLUMN_GAP = 44
+export const NODE_WIDTH = 220
+export const NODE_HEIGHT = 56
+export const LEVEL_HEADING_HEIGHT = 56
+const ROWS_BEFORE_SPLIT = 9
 const ROW_GAP = 8
-const MIN_COLUMNS = 5
+const STACK_GAP = 16
+const LEVEL_GAP = 56
 
-interface LayoutResult {
-    nodes: FlowNode[]
-    edges: FlowEdge[]
-}
+export function getCourseGroups(graph: CourseGraph) {
+    const dependencies = new dagre.graphlib.Graph()
+    for (const node of graph.nodes) dependencies.setNode(node.code, {})
+    for (const { source, target } of graph.edges) dependencies.setEdge(source, target)
 
-export function layoutGraph(
-    nodes: FlowNode[],
-    edges: FlowEdge[],
-): LayoutResult {
-    if (nodes.length === 0) return { nodes, edges }
+    // A cycle has no internal ordering. Give its courses one shared level.
+    const cycleByCode = new Map<string, string[]>()
+    for (const cycle of dagre.graphlib.alg.findCycles(dependencies)) {
+        for (const code of cycle) cycleByCode.set(code, cycle)
+    }
 
-    const dagreGraph = new dagre.graphlib.Graph()
+    const depthByCode = new Map<string, number>()
+    function depth(code: string): number {
+        const cached = depthByCode.get(code)
+        if (cached !== undefined) return cached
 
-    dagreGraph.setDefaultEdgeLabel(() => ({}))
+        const group = cycleByCode.get(code) ?? [code]
+        const inGroup = new Set(group)
+        let level = 1
+        for (const member of group) {
+            for (const edge of dependencies.inEdges(member) ?? []) {
+                if (!inGroup.has(edge.v)) level = Math.max(level, depth(edge.v) + 1)
+            }
+        }
+        for (const member of group) depthByCode.set(member, level)
+        return level
+    }
 
-    dagreGraph.setGraph({
-        rankdir: 'LR',
-        ranksep: 100,
-        nodesep: 40,
-    })
+    const levels = new Map<number, Node[]>()
+    const standaloneByLevel = new Map<number, Node[]>([[1, []], [2, []]])
+    const standaloneUpperLevel: Node[] = []
+    for (const node of graph.nodes) {
+        if (!dependencies.inEdges(node.code)?.length && !dependencies.outEdges(node.code)?.length) {
+            const number = Number(node.code.match(/\s+(\d+)/)?.[1])
+            if (node.data?.pre_req_text != null) {
+                standaloneByLevel.get(2)?.push(node)
+            } else if (number > 200 && node.data) {
+                standaloneUpperLevel.push(node)
+            } else {
+                standaloneByLevel.get(1)?.push(node)
+            }
+            continue
+        }
+        const level = depth(node.code)
+        const courses = levels.get(level) ?? []
+        courses.push(node)
+        levels.set(level, courses)
+    }
 
-    for (const node of nodes) {
-        dagreGraph.setNode(node.id, {
-            width: NODE_WIDTH,
-            height: NODE_HEIGHT,
+    const byCode = new Intl.Collator(undefined, { numeric: true })
+    const sortCourses = (courses: Node[]) => courses.sort(
+        (left, right) => byCode.compare(left.code, right.code),
+    )
+    for (const [level, courses] of levels) levels.set(level, sortCourses(courses))
+    for (const [level, courses] of standaloneByLevel) {
+        if (courses.length) {
+            levels.set(level, [...(levels.get(level) ?? []), ...sortCourses(courses)])
+        }
+    }
+
+    const groups = [...levels.entries()]
+        .sort(([left], [right]) => left - right)
+        .map(([level, courses]) => ({ id: `level-${level}`, title: `Level ${level}`, courses }))
+
+    if (standaloneUpperLevel.length) {
+        groups.push({
+            id: 'standalone-upper-level',
+            title: 'Standalone courses above 200',
+            courses: sortCourses(standaloneUpperLevel),
         })
     }
 
-    for (const edge of edges) {
-        dagreGraph.setEdge(edge.source, edge.target)
-    }
+    return groups
+}
 
-    dagre.layout(dagreGraph)
-
-    const sorted = nodes.map((node) => ({ id: node.id, ...dagreGraph.node(node.id) }))
-        .sort((left, right) => left.x - right.x || left.y - right.y)
-    const positionById = new Map(sorted.map((node) => [node.id, node]))
-    const columns = Math.max(new Set(sorted.map((node) => node.x)).size, MIN_COLUMNS)
-    const incoming = new Map(sorted.map((node) => [node.id, [] as string[]]))
-    const outgoing = new Map(sorted.map((node) => [node.id, [] as string[]]))
-
-    for (const edge of edges) {
-        const source = positionById.get(edge.source)
-        const target = positionById.get(edge.target)
-        // A cycle can produce backward edges. Keep them visible and constrain forward edges.
-        if (source && target && source.x < target.x) {
-            incoming.get(target.id)?.push(source.id)
-            outgoing.get(source.id)?.push(target.id)
-        }
-    }
-
-    const latest = new Map<string, number>()
-    for (const node of sorted.toReversed()) {
-        const successors = outgoing.get(node.id) ?? []
-        const limit = successors.reduce(
-            (column, id) => Math.min(column, (latest.get(id) ?? columns - 1) - 1),
-            columns - 1,
-        )
-        latest.set(node.id, limit)
-    }
-
-    // Place constrained courses first, then use the shortest eligible column.
-    const byDeadline = [...sorted].sort(
-        (left, right) => (latest.get(left.id) ?? 0) - (latest.get(right.id) ?? 0),
-    )
-    const cardsByColumn: string[][] = Array.from({ length: columns }, () => [])
-    const assigned = new Map<string, number>()
-    for (const node of byDeadline) {
-        const first = (incoming.get(node.id) ?? []).reduce(
-            (column, id) => Math.max(column, (assigned.get(id) ?? -1) + 1),
-            0,
-        )
-        let column = first
-        for (let candidate = first + 1; candidate <= (latest.get(node.id) ?? 0); candidate++) {
-            if (cardsByColumn[candidate].length < cardsByColumn[column].length) column = candidate
-        }
-        cardsByColumn[column].push(node.id)
-        assigned.set(node.id, column)
-    }
-
-    // Move cards to shorter columns when their prerequisites and dependents allow it.
-    let moved = true
-    while (moved) {
-        moved = false
-        for (const { id } of sorted) {
-            const current = assigned.get(id) ?? 0
-            const first = (incoming.get(id) ?? []).reduce(
-                (bound, source) => Math.max(bound, (assigned.get(source) ?? -1) + 1),
-                0,
-            )
-            const last = (outgoing.get(id) ?? []).reduce(
-                (bound, target) => Math.min(bound, (assigned.get(target) ?? columns) - 1),
-                columns - 1,
-            )
-            let destination = current
-            for (let column = first; column <= last; column++) {
-                if (cardsByColumn[column].length < cardsByColumn[destination].length) destination = column
+export function layoutGraph(groups: ReturnType<typeof getCourseGroups>) {
+    let x = 0
+    return groups.map(({ id, title, courses }) => {
+        const stacks = courses.length > ROWS_BEFORE_SPLIT ? 2 : 1
+        const width = stacks * NODE_WIDTH + (stacks - 1) * STACK_GAP
+        const cards = courses.map((course, index) => {
+            // Fill across each row so trailing courses sit below the prerequisite chain.
+            const stack = index % stacks
+            const row = Math.floor(index / stacks)
+            return {
+                course,
+                position: {
+                    x: x + stack * (NODE_WIDTH + STACK_GAP),
+                    y: LEVEL_HEADING_HEIGHT + row * (NODE_HEIGHT + ROW_GAP),
+                },
             }
-            if (cardsByColumn[current].length - cardsByColumn[destination].length >= 2) {
-                cardsByColumn[current] = cardsByColumn[current].filter((code) => code !== id)
-                cardsByColumn[destination].push(id)
-                assigned.set(id, destination)
-                moved = true
-            }
-        }
-    }
-
-    const gridPositions = new Map<string, { x: number; y: number }>()
-    cardsByColumn.forEach((cards, column) => {
-        cards.sort((left, right) => (positionById.get(left)?.y ?? 0) - (positionById.get(right)?.y ?? 0))
-        cards.forEach((id, row) => gridPositions.set(id, {
-            x: column * (NODE_WIDTH + COLUMN_GAP),
-            y: row * (NODE_HEIGHT + ROW_GAP),
-        }))
+        })
+        const lane = { id, title, x, width, cards }
+        x += width + LEVEL_GAP
+        return lane
     })
-
-    const layoutedNodes = nodes.map((node) => {
-        return {
-            ...node,
-            width: NODE_WIDTH,
-            height: NODE_HEIGHT,
-
-            sourcePosition: Position.Right,
-            targetPosition: Position.Left,
-
-            position: gridPositions.get(node.id) ?? node.position,
-        }
-    })
-
-    return {
-        nodes: layoutedNodes,
-        edges,
-    }
 }
