@@ -89,7 +89,10 @@ def prepare_catalog() -> None:
         all_courses.extend(courses)
         print(f"Extracted {len(courses)} courses from {source.name}")
 
-    graph = build_course_graph(all_courses)
+    def report_graph_issue(message: str) -> None:
+        print(f"Warning: {message}", file=sys.stderr)
+
+    graph = build_course_graph(all_courses, report_issue=report_graph_issue)
     _write_catalog(graph, CATALOG_PATH)
     print(f"Wrote {CATALOG_PATH} with {len(graph.nodes)} nodes and {len(graph.edges)} edges")
 

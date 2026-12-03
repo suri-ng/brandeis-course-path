@@ -13,6 +13,7 @@ class Course(BaseModel):
     description: str = ""
     core_req: list[str] = Field(default_factory=list)
     pre_req: PrereqGroup | None = None # PrereqGroup can already contains nested groups
+    pre_req_text: str | None = None  # None means the listing has no prerequisite section.
 
 class Node(BaseModel):
     code: str

@@ -212,6 +212,17 @@ def test_non_prerequisite_tail_does_not_add_course_codes() -> None:
     assert parse_prerequisites(text) == group("AND", "PSYC 10a")
 
 
+def test_cannot_be_taken_clause_does_not_create_prerequisites() -> None:
+    restriction = "Cannot be taken by students who completed COSI/ECON 148b or ECON 148b."
+
+    assert parse_prerequisites(restriction) is None
+    assert parse_prerequisites(f"COSI 12b. {restriction}") == group("AND", "COSI 12b")
+
+
+def test_psych_alias_also_normalizes_shorthand_references() -> None:
+    assert parse_prerequisites("Psych 10a or 51a.") == group("OR", "PSYC 10a", "PSYC 51a")
+
+
 def test_external_subject_codes_are_preserved() -> None:
     result = parse_prerequisites("PSYC 10a or MATH 10a or BIOL 14a.")
 

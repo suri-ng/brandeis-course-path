@@ -76,6 +76,40 @@ def test_listed_prerequisite_remains_regular_instead_of_external() -> None:
     assert node.data == prerequisite
 
 
+def test_corrects_psyc_169b_reference_when_current_course_is_listed() -> None:
+    listed = course("PSYC 36b")
+    dependent = course("PSYC 169b", pre_req=group("OR", "PSYC 33a", "PSYC 36a"))
+    graph = build_course_graph([listed, dependent])
+    nodes = {node.code: node for node in graph.nodes}
+
+    assert "PSYC 36a" not in nodes
+    assert nodes["PSYC 169b"].data.pre_req == group("OR", "PSYC 33a", "PSYC 36b")
+    assert Edge(source="PSYC 36b", target="PSYC 169b", line_style="solid") in graph.edges
+    assert dependent.pre_req == group("OR", "PSYC 33a", "PSYC 36a")
+
+
+def test_preserves_a_listed_prerequisite_even_if_a_correction_exists() -> None:
+    graph = build_course_graph([
+        course("PSYC 36a"),
+        course("PSYC 36b"),
+        course("PSYC 169b", pre_req=group("AND", "PSYC 36a")),
+    ])
+
+    assert graph.edges == [Edge(source="PSYC 36a", target="PSYC 169b", line_style="solid")]
+
+
+def test_reports_unresolved_same_subject_code_and_keeps_external_nodes() -> None:
+    issues: list[str] = []
+    graph = build_course_graph(
+        [course("PSYC 169b", pre_req=group("OR", "PSYC 36a", "MATH 10a"))],
+        report_issue=issues.append,
+    )
+
+    assert {node.code for node in graph.nodes if node.is_external} == {"PSYC 36a", "MATH 10a"}
+    assert len(issues) == 1
+    assert "PSYC 169b references PSYC 36a" in issues[0]
+
+
 def test_edges_point_from_prerequisite_to_dependent_course() -> None:
     graph = build_course_graph(
         [

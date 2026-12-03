@@ -17,7 +17,7 @@ class RawCourse:
     title: str
     description: str = ""
     core_req_text: str = ""
-    pre_req_text: str = ""
+    pre_req_text: str | None = None
 
 
 # Brandeis repeats courses in designation accordions such as "Writing
@@ -33,7 +33,7 @@ COURSE_HEADING_PATTERN = re.compile(
 COURSE_LIKE_PREFIX = re.compile(r"^[A-Z]{2,5}\s+(?:\d[\w-]*|\?+)(?=\s|$)")
 WHITESPACE_PATTERN = re.compile(r"\s+")
 PREREQUISITE_PATTERN = re.compile(
-    r"^Prerequisite(?:s|\(s\))?:\s*",
+    r"^Prerequisite(?:s|\(s\))?(?:(?P<colon>\s*:\s*)|\s+|$)",
     re.IGNORECASE,
 )
 
@@ -100,14 +100,14 @@ def _extract_raw_course(entry: Tag) -> RawCourse | None: #return singular RawCou
         f"[ {' '.join(requirement_codes)} ]" if requirement_codes else ""
     )
 
-    pre_req_text = ""
+    pre_req_text = None
     details = entry.find("p")
     detail_parts = _entry_text_parts(details) if details is not None else []
 
-    if detail_parts and PREREQUISITE_PATTERN.match(detail_parts[0]):
-        pre_req_text = PREREQUISITE_PATTERN.sub(
-            "", detail_parts.pop(0), count=1
-        )
+    if detail_parts and (prefix := PREREQUISITE_PATTERN.match(detail_parts[0])):
+        line = detail_parts.pop(0)
+        # A colon introduces a label. Without one, retain the complete sentence.
+        pre_req_text = line[prefix.end():] if prefix.group("colon") else line
 
     return RawCourse(
         code=code,
@@ -142,13 +142,15 @@ def parse_raw_courses(
 
 def _build_course(raw: RawCourse) -> Course:
     core_requirements = raw.core_req_text.strip("[] ").split()
+    prerequisite_expression = PREREQUISITE_PATTERN.sub("", raw.pre_req_text or "", count=1)
 
     return Course(
         code=raw.code,
         title=raw.title,
         description=raw.description,
         core_req=core_requirements,
-        pre_req=parse_prerequisites(raw.pre_req_text),
+        pre_req=parse_prerequisites(prerequisite_expression),
+        pre_req_text=raw.pre_req_text,
     )
 
 

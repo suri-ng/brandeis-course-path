@@ -11,6 +11,7 @@ from app.models import PrereqGroup
 PrerequisiteItem = str | PrereqGroup
 
 WHITESPACE_PATTERN = re.compile(r"\s+")
+SUBJECT_ALIASES = {"PSYCH": "PSYC"}
 COURSE_REFERENCE_PATTERN = re.compile(
     r"\b(?:(?P<subject>(?!(?:and|or|either|both)\b)[A-Za-z]{2,5})\s+)?"
     r"(?P<number>\d{1,3}[A-Za-z]{1,2})\b",
@@ -30,7 +31,7 @@ IGNORED_CLAUSE_PATTERNS = (
     re.compile(r"\b[A-Z]{2,5}\s+\d{1,3}[a-z]{1,2}\s+placement exam\b", re.I),
 )
 NON_PREREQUISITE_TAIL_PATTERN = re.compile(
-    r"\b(?:May not be taken|Students must|Students may take|Juniors? and seniors?|"
+    r"\b(?:(?:May not|Can(?:not| not)|Must not) be taken|Students must|Students may take|Juniors? and seniors?|"
     r"Enrollment|Priority|Yields)\b.*$",
     re.I,
 )
@@ -64,7 +65,8 @@ def _expand_shorthand_codes(text: str) -> str: # Expand references such as 'PSYC
         number = match.group("number").lower()
 
         if subject is not None:
-            current_subject = subject.upper()
+            subject = subject.upper()
+            current_subject = SUBJECT_ALIASES.get(subject, subject)
         elif current_subject is None:
             return match.group(0)
 

@@ -243,7 +243,7 @@ def test_course_without_prerequisite_uses_all_detail_text_as_description() -> No
     )
 
     course = parse_raw_courses(document)[0]
-    assert course.pre_req_text == ""
+    assert course.pre_req_text is None
     assert course.description == (
         "Does not meet requirements for the major. A general introduction to music."
     )
@@ -360,6 +360,7 @@ def test_build_course_converts_requirements_and_prerequisite_tree() -> None:
         title="Research Methods",
         description="Laboratory work.",
         core_req=["qr", "sn", "ss", "wi"],
+        pre_req_text="PSYC 10a and 51a.",
         pre_req=PrereqGroup(
             operator="AND",
             items=["PSYC 10a", "PSYC 51a"],
@@ -494,9 +495,55 @@ def test_reports_unparsed_nonempty_prerequisite_with_course_code() -> None:
     courses = parse_courses(document, report_issue=issues.append)
 
     assert courses[0].pre_req is None
+    assert courses[0].pre_req_text == "vary by topic."
+    assert courses[0].description == "Reviews recent research."
     assert issues == [
         "No course prerequisite parsed for COSI 216a: 'vary by topic.'"
     ]
+
+
+def test_empty_prerequisite_section_is_distinct_from_missing_section() -> None:
+    document = catalog_page(
+        course_entry("COSI 215a Special Topic", details="Prerequisites:<br><br>Course description."),
+        course_entry("COSI 216a Another Topic", details="Course description."),
+    )
+
+    with_section, without_section = parse_courses(document)
+
+    assert with_section.pre_req is None
+    assert with_section.pre_req_text == ""
+    assert without_section.pre_req_text is None
+
+
+def test_preserves_prerequisite_prose_without_a_colon() -> None:
+    note = (
+        "Prerequisites vary by topic. The course can be repeated for credit "
+        "with the approval of the instructor if the student has not previously "
+        "taken the course covering the same topic."
+    )
+    document = catalog_page(
+        course_entry("COSI 216a Topics in Natural Language Processing", details=note),
+    )
+
+    [course] = parse_courses(document)
+
+    assert course.pre_req_text == note
+    assert course.pre_req is None
+    assert course.description == ""
+
+
+def test_parses_course_references_after_prerequisite_without_a_colon() -> None:
+    document = catalog_page(
+        course_entry(
+            "PSYC 52a Research Methods",
+            details="Prerequisite PSYC 10a and 51a.<br><br>Laboratory work.",
+        ),
+    )
+
+    [course] = parse_courses(document)
+
+    assert course.pre_req == PrereqGroup(operator="AND", items=["PSYC 10a", "PSYC 51a"])
+    assert course.description == "Laboratory work."
 
 
 def test_parsing_exception_identifies_affected_course(monkeypatch: pytest.MonkeyPatch) -> None:
