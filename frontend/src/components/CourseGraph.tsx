@@ -43,7 +43,7 @@ function CourseGraphView({
     )
     const selectedCourse = courses.find((course) => course.code === selectedCode)
 
-    const lanes = useMemo(() => layoutGraph(getCourseGroups(graph)), [graph])
+    const lanes = useMemo(() => layoutGraph(getCourseGroups(graph), graph.edges), [graph])
     const flowEdges = useMemo<FlowEdge[]>(() => graph.edges.map((edge) => ({
         id: `${edge.source}->${edge.target}`,
         source: edge.source,
@@ -137,7 +137,10 @@ function CourseGraphView({
         [graph, selectedCode],
     )
     const edges: FlowEdge[] = flowEdges.filter(
-        (edge) => edge.target !== selectedCode || !redundantSources.has(edge.source),
+        (edge) => !selectedCode || (
+            (highlight.upstream.has(edge.id) || highlight.downstream.has(edge.id)) &&
+            (edge.target !== selectedCode || !redundantSources.has(edge.source))
+        ),
     ).map((edge) => {
         const direction = highlight.downstream.has(edge.id)
             ? 'downstream'
@@ -148,7 +151,7 @@ function CourseGraphView({
 
         return {
             ...edge,
-            className: direction ? `course-edge--${direction}` : selectedCode ? 'dimmed' : '',
+            className: direction ? `course-edge--${direction}` : '',
             style: {
                 ...edge.style,
                 stroke: color,
