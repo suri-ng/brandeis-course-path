@@ -178,12 +178,17 @@
           "operator": "AND",
           "items": [
             "COSI 114a",
-            "LING 160b",
-            "MATH 10a",
-            "MATH 10b",
-            "MATH 15a",
-            "MATH 20a",
-            "MATH 22a"
+            {
+              "operator": "OR",
+              "items": [
+                "LING 160b",
+                "MATH 10a",
+                "MATH 10b",
+                "MATH 15a",
+                "MATH 20a",
+                "MATH 22a"
+              ]
+            }
           ]
         },
         "pre_req_text": "COSI 114a, plus at least one of LING 160b, MATH 10a, MATH 10b, MATH 15a, MATH 20a, MATH 22a, or equivalent knowledge."
@@ -783,7 +788,7 @@
           "sn"
         ],
         "pre_req": {
-          "operator": "AND",
+          "operator": "OR",
           "items": [
             "COSI 103a",
             "COSI 104a",
@@ -1733,11 +1738,11 @@
             "PSYC 10a",
             "PSYC 51a",
             "PSYC 52a",
-            "PSYC 31a",
-            "PSYC 33a",
             {
               "operator": "OR",
               "items": [
+                "PSYC 31a",
+                "PSYC 33a",
                 "PSYC 36b",
                 "PSYC 37a"
               ]

@@ -25,7 +25,7 @@ EXPLICIT_COURSE_PATTERN = re.compile(
 IGNORED_CLAUSE_PATTERNS = (
     re.compile(r"\b(?:and|or)?\s*permission of (?:the )?instructor\b", re.I),
     re.compile(r"\b(?:and|or)?\s*consent of (?:the )?instructor\b", re.I),
-    re.compile(r"\b(?:and|or)?\s*(?:an )?equivalent(?:s)?\b", re.I),
+    re.compile(r"\b(?:and|or)?\s*(?:an |the )?equivalents?(?:\s+knowledge)?\b", re.I),
     re.compile(r"\b(?:and|or)?\s*at least \w+ standing\b", re.I),
     re.compile(r"\b(?:and|or)?\s*\w+ standing\b", re.I),
     re.compile(r"\b[A-Z]{2,5}\s+\d{1,3}[a-z]{1,2}\s+placement exam\b", re.I),
@@ -35,10 +35,13 @@ NON_PREREQUISITE_TAIL_PATTERN = re.compile(
     r"Enrollment|Priority|Yields)\b.*$",
     re.I,
 )
-LEADING_PHRASE_PATTERN = re.compile(
-    r"^(?:(?:one|any) of (?:the following)?|either|both)\s*:?[ ]*",
+CHOICE_PHRASE = r"(?:(?:at least )?one|any)\s+of\b"
+CHOICE_LIST_PREFIX = re.compile(
+    rf"^{CHOICE_PHRASE}(?:\s+the following\b)?\s*:?\s*",
     re.I,
 )
+SCOPED_CHOICE_JOIN = re.compile(rf"\b(?:plus|and)\s+(?={CHOICE_PHRASE})", re.I)
+LEADING_PHRASE_PATTERN = re.compile(r"^(?:either|both)\b\s*:?\s*", re.I)
 
 
 def _normalize_whitespace(text: str) -> str:
@@ -100,12 +103,16 @@ def _strip_wrapping_parentheses(text: str) -> str:
     return text
 
 
-def _split_top_level(text: str, delimiter: str) -> list[str]: # Split on a word or comma only when outside parentheses
+def _split_top_level(text: str, delimiter: str | re.Pattern[str]) -> list[str]:
+    """Split on a connector only when outside parentheses."""
+    if isinstance(delimiter, str):
+        separator = re.compile("," if delimiter == "," else f" {re.escape(delimiter)} ", re.I)
+    else:
+        separator = delimiter
     parts: list[str] = []
     start = 0
     depth = 0
     index = 0
-    lowered = text.lower()
 
     while index < len(text):
         character = text[index]
@@ -119,20 +126,11 @@ def _split_top_level(text: str, delimiter: str) -> list[str]: # Split on a word 
             index += 1
             continue
 
-        if depth == 0:
-            if delimiter == "," and character == ",":
-                parts.append(text[start:index].strip())
-                start = index + 1
-                index += 1
-                continue
-
-            if delimiter != ",":
-                candidate = f" {delimiter} "
-                if lowered.startswith(candidate, index):
-                    parts.append(text[start:index].strip())
-                    start = index + len(candidate)
-                    index = start
-                    continue
+        if depth == 0 and (match := separator.match(text, index)):
+            parts.append(text[start:index].strip())
+            start = match.end()
+            index = start
+            continue
 
         index += 1
 
@@ -187,6 +185,14 @@ def _parse_leaf(text: str) -> PrereqGroup | None:
 
 def _parse_expression(text: str) -> PrereqGroup | None:
     text = _strip_wrapping_parentheses(text.strip(" ,.;:"))
+    # "A, plus at least one of B, C, D" joins A to a scoped choice list.
+    choice_parts = _split_top_level(text, SCOPED_CHOICE_JOIN)
+    if len(choice_parts) > 1:
+        return _make_group("AND", [_parse_expression(part) for part in choice_parts])
+
+    choice_prefix = CHOICE_LIST_PREFIX.match(text)
+    if choice_prefix:
+        text = _strip_wrapping_parentheses(text[choice_prefix.end():])
     text = LEADING_PHRASE_PATTERN.sub("", text)
     if not text:
         return None
@@ -203,7 +209,7 @@ def _parse_expression(text: str) -> PrereqGroup | None:
     comma_parts = _split_top_level(text, ",")
     if len(comma_parts) > 1:
         last_part = comma_parts[-1]
-        conjunction = "AND"
+        conjunction = "OR" if choice_prefix else "AND"
 
         if re.match(r"^or\b", last_part, re.I):
             conjunction = "OR"

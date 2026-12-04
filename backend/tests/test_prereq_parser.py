@@ -123,6 +123,46 @@ def test_comma_lists(text: str, expected: PrereqGroup) -> None:
     assert parse_prerequisites(text) == expected
 
 
+def test_cosi_115b_keeps_its_math_and_linguistics_choices_in_one_or_group() -> None:
+    text = (
+        "COSI 114a, plus at least one of LING 160b, MATH 10a, MATH 10b, "
+        "MATH 15a, MATH 20a, MATH 22a, or equivalent knowledge."
+    )
+
+    assert parse_prerequisites(text) == group(
+        "AND",
+        "COSI 114a",
+        group("OR", "LING 160b", "MATH 10a", "MATH 10b", "MATH 15a", "MATH 20a", "MATH 22a"),
+    )
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        (
+            "At least one of the following: COSI 115b, COSI 123a, or COSI 165b.",
+            group("OR", "COSI 115b", "COSI 123a", "COSI 165b"),
+        ),
+        (
+            "PSYC 10a, PSYC 51a, and PSYC 52a, plus one of the following: "
+            "PSYC 31a, PSYC 33a, PSYC 36b or PSYC 37a, or permission of the instructor.",
+            group("AND", "PSYC 10a", "PSYC 51a", "PSYC 52a",
+                  group("OR", "PSYC 31a", "PSYC 33a", "PSYC 36b", "PSYC 37a")),
+        ),
+        (
+            "COSI 114a and at least one of: MATH 10a, 10b, and 15a.",
+            group("AND", "COSI 114a", group("OR", "MATH 10a", "MATH 10b", "MATH 15a")),
+        ),
+        (
+            "COSI 114a, plus one of MATH 22a or (MATH 15a and MATH 20a).",
+            group("AND", "COSI 114a", group("OR", "MATH 22a", group("AND", "MATH 15a", "MATH 20a"))),
+        ),
+    ],
+)
+def test_scoped_prerequisite_choices(text: str, expected: PrereqGroup) -> None:
+    assert parse_prerequisites(text) == expected
+
+
 @pytest.mark.parametrize(
     ("text", "expected"),
     [
